@@ -166,3 +166,5 @@
 {"timestamp": "2026-05-03T23:34:49.572221+00:00", "type": "agent_start", "instance_id": "qa_manager_1", "role": "qa_manager", "model": "claude-sonnet-4-6"}
 {"timestamp": "2026-05-03T23:36:42.372166+00:00", "type": "agent_call", "instance_id": "qa_manager_1", "role": "qa_manager", "model": "claude-sonnet-4-6", "input_tokens": 129, "output_tokens": 8096, "cost": 0.17677575, "budget_status": "ok"}
 {"timestamp": "2026-05-03T23:36:42.373007+00:00", "type": "checkpoint_start", "name": "pass_summary"}
+{"timestamp": "2026-05-03T23:41:21.504040+00:00", "type": "checkpoint_response", "name": "pass_summary", "response": "A"}
+{"timestamp": "2026-05-03T23:41:21.504526+00:00", "type": "pass_complete", "pass": 5, "completed": 4}
