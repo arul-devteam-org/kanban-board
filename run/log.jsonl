@@ -147,3 +147,5 @@
 {"timestamp": "2026-05-03T23:27:15.645823+00:00", "type": "agent_call", "instance_id": "budget_manager_1", "role": "budget_manager", "model": "claude-sonnet-4-5", "input_tokens": 135, "output_tokens": 3445, "cost": 0.08137125, "budget_status": "ok"}
 {"timestamp": "2026-05-03T23:27:15.646675+00:00", "type": "file_written", "aid": "budget_manager_1", "path": "run/budget_proposal.md"}
 {"timestamp": "2026-05-03T23:27:15.647004+00:00", "type": "checkpoint_start", "name": "budget_approval"}
+{"timestamp": "2026-05-03T23:27:17.147405+00:00", "type": "checkpoint_response", "name": "budget_approval", "response": "A"}
+{"timestamp": "2026-05-03T23:27:17.147733+00:00", "type": "pass_complete", "pass": 4, "completed": 2}
