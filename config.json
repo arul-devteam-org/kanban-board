@@ -17,7 +17,8 @@
     "repo": "arul-devteam-org/kanban-board",
     "integration_branch": "integration",
     "main_branch": "main",
-    "protect_main": true
+    "protect_main": true,
+    "current_pr_number": 50
   },
   "stack": {
     "language": "typescript",

@@ -5,39 +5,41 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "integrator",
-        "instance_id": "integrator_1",
+        "role": "qa_manager",
+        "instance_id": "qa_manager_2",
         "depends_on": [],
         "context": {
           "documents": [
             "decisions/brief.md",
             "decisions/spec.md",
-            "decisions/architecture.md"
+            "decisions/architecture.md",
+            "run/checkpoint.json"
           ],
-          "inline": "Pass 6 begins now. Pass 5 completed the dev work and QA review for the previous module batch with passing results. Your job: read the project source tree, the architecture document, and the run/checkpoint.json to determine the current integration state. Produce an integration status report covering: (1) which modules are complete and integrated, (2) which modules from the architecture are still missing or stubbed, (3) any cross-module wiring gaps (e.g., state-to-DOM, storage-to-state, modal-to-state), (4) whether the application can currently bootstrap end-to-end (entry point loads, renders empty-state, accepts board creation), and (5) the smallest next slice of work that would move the app closer to a runnable MVP. Do not write code \u2014 produce a report only."
+          "inline": "Run a full QA review pass on the integrated codebase. Spawn reviewer workers across the major modules (storage layer, state/store, business logic for boards/columns/cards, DOM rendering, modal flow, integrity check). Identify any blockers, majors, or minors that have emerged from integration. Drag-and-drop is explicitly excluded from automated tests \u2014 do not flag missing DnD tests as blockers. Verify: (1) localStorage contract is correctly implemented including the v1 versioning and integrity check; (2) all 11 testable user stories (US-001 through US-011) have adequate test coverage; (3) the inline rename flow, modal flow, and confirmation prompts behave per spec; (4) the QuotaExceededError handling path is implemented and tested; (5) startup integrity check correctly removes orphans. Return aggregate with blocker/major/minor categorisation."
         },
-        "model": "claude-sonnet-4-5"
+        "model": "claude-sonnet-4-6"
       },
       {
         "action": "checkpoint",
         "name": "pass_summary",
         "depends_on": [
-          "integrator_1"
+          "qa_manager_2"
         ],
-        "summary": "Pass 6 ran an integration review to determine the true state of the codebase before committing to another build pass. The integrator's report identifies what is complete, what is missing, and the smallest next slice of work to push the app toward a runnable MVP.",
+        "summary": "Pass 7 ran a post-integration QA review across the codebase to surface any issues that emerged from integration and to confirm coverage of US-001 through US-011 against the spec.",
         "key_decisions": [
-          "Integration review run before planning further dev work to avoid building modules out of order",
-          "Next pass scope will be chosen based on the integrator's recommended slice",
-          "No code changes were made in this pass"
+          "Reviewers were targeted at storage, state store, business logic, DOM rendering, modal flow, and integrity check",
+          "Drag-and-drop stories (US-012/013/014) were explicitly excluded from review scope per the spec's testing posture",
+          "Any blockers found will trigger a fix loop with dev_manager + targeted re-review; majors/minors are surfaced for your decision"
         ],
         "options": [
-          "[A] Approve the integrator's recommended next slice and run a full dev+QA pass on it",
-          "[B] Override the recommendation \u2014 tell me a different focus area",
-          "[C] Run a manual smoke test first (npm run dev) before any further dev work",
-          "[D] Stop here"
+          "[A] If blockers were found, approve a fix loop (dev_manager + targeted qa re-review)",
+          "[B] If only majors/minors were found, decide which (if any) to address in a follow-up pass",
+          "[C] If clean, proceed to a docs pass (README, usage notes, manual DnD verification checklist)",
+          "[D] Declare the project complete and stop",
+          "[E] Stop here"
         ]
       }
     ]
   },
-  "pass_num": 6
+  "pass_num": 7
 }
