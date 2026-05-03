@@ -5,38 +5,39 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "pm",
-        "instance_id": "pm_1",
+        "role": "architect",
+        "instance_id": "architect_1",
         "depends_on": [],
         "context": {
           "documents": [
-            "decisions/brief.md"
+            "decisions/brief.md",
+            "decisions/spec.md"
           ],
-          "inline": "Produce the full specification for the Kanban board project based on the brief. Cover: (1) data model \u2014 Board, Column, Card entities with their fields, IDs, and ordering semantics; (2) user stories for all CRUD operations on boards, columns, and cards; (3) UI/interaction spec for the sidebar, board view, column rendering, card rendering, and the modal/inline editing flows; (4) drag-and-drop behaviour for cards-in-column, cards-across-columns, and columns-in-board (specify the expected behaviour even though it won't be auto-tested); (5) localStorage persistence contract \u2014 key naming, schema versioning hook, when writes happen; (6) acceptance criteria for each user story. Keep it tight \u2014 this is an MVP, not a product spec."
+          "inline": "Design the technical architecture for this Kanban board application. Key constraints from the brief and spec:\n\n- Pure frontend, no backend, no UI framework (no React/Vue/Svelte).\n- TypeScript + Vite for build/dev. Vitest + jsdom for tests.\n- localStorage is the only persistence mechanism, with the contract already specified in spec.md (keys: kanban_v1_boards, kanban_v1_columns, kanban_v1_cards, kanban_v1_activeBoard).\n- Drag-and-drop is in scope for runtime behaviour but explicitly excluded from automated tests.\n\nProduce decisions/architecture.md covering:\n\n1. **Module/file structure** \u2014 concrete src/ tree. Recommended decomposition areas: types, storage layer (localStorage read/write + integrity check), state/store (in-memory single source of truth + mutation API + subscriber pattern so views can re-render), rendering (vanilla DOM \u2014 decide between full re-render vs targeted updates and justify), event wiring, modal component, sidebar component, board view component, column component, card component, drag-and-drop controller (isolated so it can be excluded from tests cleanly), and the entry point.\n2. **State management approach** \u2014 how mutations flow, how views subscribe/update, how localStorage writes are triggered (the spec requires synchronous write on every mutation). Be explicit about the mutation API surface.\n3. **Rendering strategy** \u2014 vanilla DOM. Decide and justify: full re-render of active board on each mutation vs. targeted DOM diffing/patching. Given the small data sizes expected, simplicity should win \u2014 but make the choice explicit.\n4. **DnD design** \u2014 which HTML5 DnD APIs (or alternatives) will be used; how the DnD module integrates with the store without polluting the testable core; how state updates are committed at drop time only.\n5. **Testing strategy** \u2014 what is unit-tested (storage, integrity check, store mutations, pure helpers), what is jsdom-integration-tested (rendering of sidebar/board/column/card from given state, modal flows, inline rename flows, validation messaging), and what is excluded (DnD). Specify the test file layout.\n6. **Build/tooling** \u2014 Vite config considerations, tsconfig posture (strict mode expected), Vitest config with jsdom environment, npm scripts (dev, build, test, typecheck).\n7. **Error handling** \u2014 QuotaExceededError on write (spec US-011 edge case), corrupt JSON on read, integrity check failures.\n8. **ID generation** \u2014 UUID v4 source (crypto.randomUUID is available in modern browsers and jsdom; confirm and specify).\n\nKeep dependencies minimal: only Vite, TypeScript, Vitest, jsdom, and @types/* as needed. No runtime dependencies beyond what the browser provides.\n\nThis is a v1 MVP \u2014 favour clarity and testability over cleverness. The architecture should make it obvious where each piece of behaviour lives."
         },
-        "model": "claude-sonnet-4-6"
+        "model": "claude-sonnet-4-5"
       },
       {
         "action": "checkpoint",
-        "name": "spec_approval",
+        "name": "architecture_approval",
         "depends_on": [
-          "pm_1"
+          "architect_1"
         ],
-        "summary": "The PM has produced the full specification covering the data model, user stories, UI behaviour, drag-and-drop semantics, and localStorage persistence contract for the Kanban board MVP.",
+        "summary": "The architect has produced the technical architecture for the Kanban board: module structure, state management, rendering strategy, DnD isolation, testing layout, and build tooling \u2014 all within the no-framework, localStorage-only constraints from the brief and spec.",
         "key_decisions": [
-          "Data model shape and ID strategy (Board, Column, Card)",
-          "localStorage key naming and schema versioning approach",
-          "Drag-and-drop expected behaviour (manual-test only, but spec'd)",
-          "Editing flow \u2014 modal vs inline for cards and columns",
-          "Acceptance criteria coverage across all CRUD operations"
+          "Module decomposition (storage, store, rendering, components, DnD controller)",
+          "Rendering strategy \u2014 full re-render vs targeted DOM updates",
+          "How DnD is isolated from the testable core",
+          "Test file layout and what's covered at unit vs. jsdom-integration level",
+          "Vite/Vitest/tsconfig posture and npm script set"
         ],
         "options": [
-          "[A] Approve spec and proceed to architecture",
-          "[B] Request changes to the spec",
+          "[A] Approve architecture and proceed to budget planning",
+          "[B] Request changes to the architecture",
           "[C] Stop here"
         ]
       }
     ]
   },
-  "pass_num": 2
+  "pass_num": 3
 }

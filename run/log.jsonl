@@ -24,3 +24,110 @@
 {"timestamp": "2026-05-03T23:11:31.803565+00:00", "type": "checkpoint_start", "name": "spec_approval"}
 {"timestamp": "2026-05-03T23:12:02.333236+00:00", "type": "checkpoint_response", "name": "spec_approval", "response": "A"}
 {"timestamp": "2026-05-03T23:12:02.333668+00:00", "type": "pass_complete", "pass": 2, "completed": 2}
+{"timestamp": "2026-05-03T23:12:05.474706+00:00", "type": "git_pushed", "pass": 2, "branch": "main"}
+{"timestamp": "2026-05-03T23:12:06.078664+00:00", "type": "github_call", "label": "create_milestone", "count": 1}
+{"timestamp": "2026-05-03T23:12:06.657107+00:00", "type": "github_milestone_created", "number": 1, "title": "Pass 2"}
+{"timestamp": "2026-05-03T23:12:06.657438+00:00", "type": "github_call", "label": "create_issue", "count": 2}
+{"timestamp": "2026-05-03T23:12:08.313815+00:00", "type": "github_issue_created", "number": 1, "title": "US-001: Create a Board"}
+{"timestamp": "2026-05-03T23:12:08.314174+00:00", "type": "github_call", "label": "create_issue", "count": 3}
+{"timestamp": "2026-05-03T23:12:09.980081+00:00", "type": "github_issue_created", "number": 2, "title": "Submitting with only whitespace: validation fires, no board created."}
+{"timestamp": "2026-05-03T23:12:09.980453+00:00", "type": "github_call", "label": "create_issue", "count": 4}
+{"timestamp": "2026-05-03T23:12:11.593643+00:00", "type": "github_issue_created", "number": 3, "title": "Title of exactly 100 characters: accepted and saved."}
+{"timestamp": "2026-05-03T23:12:11.593991+00:00", "type": "github_call", "label": "create_issue", "count": 5}
+{"timestamp": "2026-05-03T23:12:13.233847+00:00", "type": "github_issue_created", "number": 4, "title": "Title of 101 characters: the input prevents entry beyond 100 characters (via `maxlength=\"100\"` attribute); the 101st character is never typed."}
+{"timestamp": "2026-05-03T23:12:13.234239+00:00", "type": "github_call", "label": "create_issue", "count": 6}
+{"timestamp": "2026-05-03T23:12:14.872510+00:00", "type": "github_issue_created", "number": 5, "title": "US-002: Rename a Board"}
+{"timestamp": "2026-05-03T23:12:14.872802+00:00", "type": "github_call", "label": "create_issue", "count": 7}
+{"timestamp": "2026-05-03T23:12:16.448758+00:00", "type": "github_issue_created", "number": 6, "title": "Rename to the same title: allowed (write still occurs; no error)."}
+{"timestamp": "2026-05-03T23:12:16.449112+00:00", "type": "github_call", "label": "create_issue", "count": 8}
+{"timestamp": "2026-05-03T23:12:18.296521+00:00", "type": "github_issue_created", "number": 7, "title": "Rename to a title that matches another board: allowed (no uniqueness constraint on board titles)."}
+{"timestamp": "2026-05-03T23:12:18.296874+00:00", "type": "github_call", "label": "create_issue", "count": 9}
+{"timestamp": "2026-05-03T23:12:19.928348+00:00", "type": "github_issue_created", "number": 8, "title": "Title of exactly 100 characters: accepted."}
+{"timestamp": "2026-05-03T23:12:19.928683+00:00", "type": "github_call", "label": "create_issue", "count": 10}
+{"timestamp": "2026-05-03T23:12:21.775241+00:00", "type": "github_issue_created", "number": 9, "title": "US-003: Delete a Board"}
+{"timestamp": "2026-05-03T23:12:21.775608+00:00", "type": "github_call", "label": "create_issue", "count": 11}
+{"timestamp": "2026-05-03T23:12:23.467322+00:00", "type": "github_issue_created", "number": 10, "title": "Deleting the only board: sidebar shows empty list; main area shows empty-state message; `kanban_v1_activeBoard` is written as `null`."}
+{"timestamp": "2026-05-03T23:12:23.467740+00:00", "type": "github_call", "label": "create_issue", "count": 12}
+{"timestamp": "2026-05-03T23:12:25.045696+00:00", "type": "github_issue_created", "number": 11, "title": "Deleting a board with 0 columns and 0 cards: proceeds identically to a populated board."}
+{"timestamp": "2026-05-03T23:12:25.046019+00:00", "type": "github_call", "label": "create_issue", "count": 13}
+{"timestamp": "2026-05-03T23:12:26.690713+00:00", "type": "github_issue_created", "number": 12, "title": "US-004: Switch Active Board"}
+{"timestamp": "2026-05-03T23:12:26.691161+00:00", "type": "github_call", "label": "create_issue", "count": 14}
+{"timestamp": "2026-05-03T23:12:28.317567+00:00", "type": "github_issue_created", "number": 13, "title": "Clicking the already-active board entry: no state change, no localStorage write, UI unchanged."}
+{"timestamp": "2026-05-03T23:12:28.317929+00:00", "type": "github_call", "label": "create_issue", "count": 15}
+{"timestamp": "2026-05-03T23:12:29.923245+00:00", "type": "github_issue_created", "number": 14, "title": "US-005: Add a Column"}
+{"timestamp": "2026-05-03T23:12:29.923647+00:00", "type": "github_call", "label": "create_issue", "count": 16}
+{"timestamp": "2026-05-03T23:12:31.631979+00:00", "type": "github_issue_created", "number": 15, "title": "Adding a column to a board that already has 0 columns: the column becomes the sole column; board previously showed empty-column state, now shows the column."}
+{"timestamp": "2026-05-03T23:12:31.632320+00:00", "type": "github_call", "label": "create_issue", "count": 17}
+{"timestamp": "2026-05-03T23:12:33.252651+00:00", "type": "github_issue_created", "number": 16, "title": "Title exactly 100 characters: accepted."}
+{"timestamp": "2026-05-03T23:12:33.253140+00:00", "type": "github_call", "label": "create_issue", "count": 18}
+{"timestamp": "2026-05-03T23:12:34.876245+00:00", "type": "github_issue_created", "number": 17, "title": "Pressing Escape on the new-column input: discards the input; no column is created."}
+{"timestamp": "2026-05-03T23:12:34.876670+00:00", "type": "github_call", "label": "create_issue", "count": 19}
+{"timestamp": "2026-05-03T23:12:36.485806+00:00", "type": "github_issue_created", "number": 18, "title": "US-006: Rename a Column"}
+{"timestamp": "2026-05-03T23:12:36.486124+00:00", "type": "github_call", "label": "create_issue", "count": 20}
+{"timestamp": "2026-05-03T23:12:38.075323+00:00", "type": "github_issue_created", "number": 19, "title": "Rename to the same title: accepted, write occurs."}
+{"timestamp": "2026-05-03T23:12:38.075651+00:00", "type": "github_call", "label": "create_issue", "count": 21}
+{"timestamp": "2026-05-03T23:12:39.709094+00:00", "type": "github_issue_created", "number": 20, "title": "Rename while a card modal is open on the same column: the modal remains open; rename proceeds independently."}
+{"timestamp": "2026-05-03T23:12:39.709515+00:00", "type": "github_call", "label": "create_issue", "count": 22}
+{"timestamp": "2026-05-03T23:12:41.311737+00:00", "type": "github_issue_created", "number": 21, "title": "US-007: Delete a Column"}
+{"timestamp": "2026-05-03T23:12:41.312076+00:00", "type": "github_call", "label": "create_issue", "count": 23}
+{"timestamp": "2026-05-03T23:12:43.133240+00:00", "type": "github_issue_created", "number": 22, "title": "Deleting the only column on a board: the board view shows no columns and only the \"+ Add column\" button."}
+{"timestamp": "2026-05-03T23:12:43.133574+00:00", "type": "github_call", "label": "create_issue", "count": 24}
+{"timestamp": "2026-05-03T23:12:44.706494+00:00", "type": "github_issue_created", "number": 23, "title": "Deleting a column with 0 cards: proceeds identically."}
+{"timestamp": "2026-05-03T23:12:44.706858+00:00", "type": "github_call", "label": "create_issue", "count": 25}
+{"timestamp": "2026-05-03T23:12:46.285776+00:00", "type": "github_issue_created", "number": 24, "title": "US-008: Create a Card"}
+{"timestamp": "2026-05-03T23:12:46.286100+00:00", "type": "github_call", "label": "create_issue", "count": 26}
+{"timestamp": "2026-05-03T23:12:47.963116+00:00", "type": "github_issue_created", "number": 25, "title": "Title of exactly 100 characters: accepted."}
+{"timestamp": "2026-05-03T23:12:47.963531+00:00", "type": "github_call", "label": "create_issue", "count": 27}
+{"timestamp": "2026-05-03T23:12:49.652832+00:00", "type": "github_issue_created", "number": 26, "title": "Description of exactly 2000 characters: accepted."}
+{"timestamp": "2026-05-03T23:12:49.653258+00:00", "type": "github_call", "label": "create_issue", "count": 28}
+{"timestamp": "2026-05-03T23:12:51.266034+00:00", "type": "github_issue_created", "number": 27, "title": "Description left empty: stored as empty string `\"\"`."}
+{"timestamp": "2026-05-03T23:12:51.266357+00:00", "type": "github_call", "label": "create_issue", "count": 29}
+{"timestamp": "2026-05-03T23:12:52.824938+00:00", "type": "github_issue_created", "number": 28, "title": "All 8 color swatches are individually selectable; selecting a second swatch deselects the first."}
+{"timestamp": "2026-05-03T23:12:52.825267+00:00", "type": "github_call", "label": "create_issue", "count": 30}
+{"timestamp": "2026-05-03T23:12:54.363646+00:00", "type": "github_issue_created", "number": 29, "title": "Selecting the \"none\" option after a color was selected sets `color` to `null`."}
+{"timestamp": "2026-05-03T23:12:54.363978+00:00", "type": "github_call", "label": "create_issue", "count": 31}
+{"timestamp": "2026-05-03T23:12:55.918928+00:00", "type": "github_issue_created", "number": 30, "title": "US-009: Edit a Card"}
+{"timestamp": "2026-05-03T23:12:55.919263+00:00", "type": "github_call", "label": "create_issue", "count": 32}
+{"timestamp": "2026-05-03T23:12:57.522167+00:00", "type": "github_issue_created", "number": 31, "title": "Editing a card and changing only the color (not the title): Save is valid; color is updated."}
+{"timestamp": "2026-05-03T23:12:57.522504+00:00", "type": "github_call", "label": "create_issue", "count": 33}
+{"timestamp": "2026-05-03T23:12:59.223056+00:00", "type": "github_issue_created", "number": 32, "title": "Editing a card and clearing the description entirely: `card.description` is stored as `\"\"`."}
+{"timestamp": "2026-05-03T23:12:59.223377+00:00", "type": "github_call", "label": "create_issue", "count": 34}
+{"timestamp": "2026-05-03T23:13:00.804565+00:00", "type": "github_issue_created", "number": 33, "title": "Opening edit on one card while another card's modal is not open (only one modal can be open at a time): the prior modal must be closed before another opens; simultaneous modals are not supported."}
+{"timestamp": "2026-05-03T23:13:00.804891+00:00", "type": "github_call", "label": "create_issue", "count": 35}
+{"timestamp": "2026-05-03T23:13:02.426792+00:00", "type": "github_issue_created", "number": 34, "title": "US-010: Delete a Card"}
+{"timestamp": "2026-05-03T23:13:02.427294+00:00", "type": "github_call", "label": "create_issue", "count": 36}
+{"timestamp": "2026-05-03T23:13:04.025796+00:00", "type": "github_issue_created", "number": 35, "title": "Deleting a card that is the only card in its column: the column becomes empty; \"+ Add card\" button remains."}
+{"timestamp": "2026-05-03T23:13:04.026145+00:00", "type": "github_call", "label": "create_issue", "count": 37}
+{"timestamp": "2026-05-03T23:13:05.670355+00:00", "type": "github_issue_created", "number": 36, "title": "Rapid double-click on delete: the confirmation fires once; the handler is not duplicated."}
+{"timestamp": "2026-05-03T23:13:05.670664+00:00", "type": "github_call", "label": "create_issue", "count": 38}
+{"timestamp": "2026-05-03T23:13:07.288945+00:00", "type": "github_issue_created", "number": 37, "title": "US-011: Persist and Restore State Across Reloads"}
+{"timestamp": "2026-05-03T23:13:07.289413+00:00", "type": "github_call", "label": "create_issue", "count": 39}
+{"timestamp": "2026-05-03T23:13:08.888283+00:00", "type": "github_issue_created", "number": 38, "title": "localStorage is full (QuotaExceededError on write): the error is caught; a visible error message is displayed (e.g., \"Could not save changes \u00e2\u20ac\u201d storage is full\"); in-memory state is not rolled back."}
+{"timestamp": "2026-05-03T23:13:08.888713+00:00", "type": "github_call", "label": "create_issue", "count": 40}
+{"timestamp": "2026-05-03T23:13:11.004072+00:00", "type": "github_issue_created", "number": 40, "title": "`kanban_v1_activeBoard` references a board ID that no longer exists after integrity check: `activeBoard` is set to the first board in the list, or `null` if none exist."}
+{"timestamp": "2026-05-03T23:13:11.004530+00:00", "type": "github_call", "label": "create_issue", "count": 41}
+{"timestamp": "2026-05-03T23:13:12.613601+00:00", "type": "github_issue_created", "number": 41, "title": "US-012: Reorder Columns via Drag-and-Drop"}
+{"timestamp": "2026-05-03T23:13:12.614020+00:00", "type": "github_call", "label": "create_issue", "count": 42}
+{"timestamp": "2026-05-03T23:13:14.210876+00:00", "type": "github_issue_created", "number": 42, "title": "Dragging when only one column exists: drag is technically permitted but dropping in any position results in no reorder."}
+{"timestamp": "2026-05-03T23:13:14.211177+00:00", "type": "github_call", "label": "create_issue", "count": 43}
+{"timestamp": "2026-05-03T23:13:16.009036+00:00", "type": "github_issue_created", "number": 43, "title": "Rapid drag-and-drop of multiple columns in succession: each drop produces a correct final order; no IDs are duplicated or lost in `columnIds`."}
+{"timestamp": "2026-05-03T23:13:16.009345+00:00", "type": "github_call", "label": "create_issue", "count": 44}
+{"timestamp": "2026-05-03T23:13:17.611345+00:00", "type": "github_issue_created", "number": 44, "title": "US-013: Reorder Cards Within a Column via Drag-and-Drop"}
+{"timestamp": "2026-05-03T23:13:17.611663+00:00", "type": "github_call", "label": "create_issue", "count": 45}
+{"timestamp": "2026-05-03T23:13:19.351635+00:00", "type": "github_issue_created", "number": 45, "title": "Column with a single card: drag is permitted; drop in only position makes no state change."}
+{"timestamp": "2026-05-03T23:13:19.352117+00:00", "type": "github_call", "label": "create_issue", "count": 46}
+{"timestamp": "2026-05-03T23:13:20.910050+00:00", "type": "github_issue_created", "number": 46, "title": "US-014: Move a Card Between Columns via Drag-and-Drop"}
+{"timestamp": "2026-05-03T23:13:20.910382+00:00", "type": "github_call", "label": "create_issue", "count": 47}
+{"timestamp": "2026-05-03T23:13:22.532954+00:00", "type": "github_issue_created", "number": 47, "title": "Dragging a card to an empty column: card is inserted as the only item; `cardIds` contains exactly that one ID."}
+{"timestamp": "2026-05-03T23:13:22.533273+00:00", "type": "github_call", "label": "create_issue", "count": 48}
+{"timestamp": "2026-05-03T23:13:24.171854+00:00", "type": "github_issue_created", "number": 48, "title": "Dragging a card and dropping it back on its source column at any position: behaves identically to within-column reorder (US-013)."}
+{"timestamp": "2026-05-03T23:13:24.172170+00:00", "type": "github_call", "label": "create_issue", "count": 49}
+{"timestamp": "2026-05-03T23:13:25.790405+00:00", "type": "github_issue_created", "number": 49, "title": "Moving the last card out of a column: the source column becomes empty and shows only the \"+ Add card\" button."}
+{"timestamp": "2026-05-03T23:13:25.791899+00:00", "type": "pass_summary_response", "pass": 2, "response": "A"}
+{"timestamp": "2026-05-03T23:13:51.756835+00:00", "type": "agent_call", "instance_id": "top_level_agent_3", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 47, "output_tokens": 1499, "cost": 0.2789055, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:13:51.782535+00:00", "type": "pass_start", "pass": 3, "commit": "a7348ccba1622193880b4d63bf3116444e2010ce"}
+{"timestamp": "2026-05-03T23:13:51.783308+00:00", "type": "agent_start", "instance_id": "architect_1", "role": "architect", "model": "claude-sonnet-4-5"}
+{"timestamp": "2026-05-03T23:16:20.551428+00:00", "type": "agent_call", "instance_id": "architect_1", "role": "architect", "model": "claude-sonnet-4-5", "input_tokens": 674, "output_tokens": 8096, "cost": 0.15107700000000002, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:16:20.551964+00:00", "type": "checkpoint_start", "name": "architecture_approval"}
+{"timestamp": "2026-05-03T23:16:20.552590+00:00", "type": "checkpoint_response", "name": "architecture_approval", "response": "A"}
+{"timestamp": "2026-05-03T23:16:20.552871+00:00", "type": "pass_complete", "pass": 3, "completed": 2}
