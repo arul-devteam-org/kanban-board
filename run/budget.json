@@ -1,6 +1,6 @@
 {
   "total": 8.0,
-  "spent": 1.47012,
+  "spent": 1.833536,
   "status": "ok",
   "calls": [
     {
@@ -156,6 +156,34 @@
       "cache_read_tokens": 0,
       "cost": 0.151077,
       "timestamp": "2026-05-03T23:23:49.885931+00:00"
+    },
+    {
+      "id": "call_9738e025",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_4",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 48,
+      "output_tokens": 680,
+      "cache_creation_tokens": 12284,
+      "cache_read_tokens": 0,
+      "cost": 0.282045,
+      "timestamp": "2026-05-03T23:25:52.804566+00:00"
+    },
+    {
+      "id": "call_265a1bc4",
+      "agent_role": "budget_manager",
+      "agent_instance": "budget_manager_1",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-sonnet-4-5",
+      "input_tokens": 135,
+      "output_tokens": 3445,
+      "cache_creation_tokens": 7811,
+      "cache_read_tokens": 0,
+      "cost": 0.081371,
+      "timestamp": "2026-05-03T23:27:15.645311+00:00"
     }
   ]
 }
