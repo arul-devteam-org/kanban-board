@@ -5,41 +5,16 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "qa_manager",
-        "instance_id": "qa_manager_2",
+        "role": "top_level_agent",
+        "instance_id": "tla_status_check",
         "depends_on": [],
         "context": {
-          "documents": [
-            "decisions/brief.md",
-            "decisions/spec.md",
-            "decisions/architecture.md",
-            "run/checkpoint.json"
-          ],
-          "inline": "Run a full QA review pass on the integrated codebase. Spawn reviewer workers across the major modules (storage layer, state/store, business logic for boards/columns/cards, DOM rendering, modal flow, integrity check). Identify any blockers, majors, or minors that have emerged from integration. Drag-and-drop is explicitly excluded from automated tests \u2014 do not flag missing DnD tests as blockers. Verify: (1) localStorage contract is correctly implemented including the v1 versioning and integrity check; (2) all 11 testable user stories (US-001 through US-011) have adequate test coverage; (3) the inline rename flow, modal flow, and confirmation prompts behave per spec; (4) the QuotaExceededError handling path is implemented and tested; (5) startup integrity check correctly removes orphans. Return aggregate with blocker/major/minor categorisation."
+          "documents": [],
+          "inline": "ERROR: I am the top_level_agent and was just told 'Pass 7 complete. Continue building \u2014 produce the next work plan.' However, I do not have visibility into the current project state in this turn \u2014 specifically: which user stories have been implemented, what the last pass focused on, what the qa_manager_2 aggregate reported (blockers vs. majors/minors), and whether the human has directed what the next pass should cover.\n\nI cannot autonomously decide to 'continue building' without knowing what remains. The brief and spec are large (14 user stories across boards, columns, cards, persistence, and drag-and-drop). Producing a work plan blindly risks duplicating completed work or missing the human's intent for this pass.\n\nI need the orchestrator to surface: (1) the run/checkpoint.json contents, (2) the qa_manager_2 aggregate from pass 7, (3) the most recent pass_summary checkpoint and the human's response to it. Without that, I should not spawn agents."
         },
-        "model": "claude-sonnet-4-6"
-      },
-      {
-        "action": "checkpoint",
-        "name": "pass_summary",
-        "depends_on": [
-          "qa_manager_2"
-        ],
-        "summary": "Pass 7 ran a post-integration QA review across the codebase to surface any issues that emerged from integration and to confirm coverage of US-001 through US-011 against the spec.",
-        "key_decisions": [
-          "Reviewers were targeted at storage, state store, business logic, DOM rendering, modal flow, and integrity check",
-          "Drag-and-drop stories (US-012/013/014) were explicitly excluded from review scope per the spec's testing posture",
-          "Any blockers found will trigger a fix loop with dev_manager + targeted re-review; majors/minors are surfaced for your decision"
-        ],
-        "options": [
-          "[A] If blockers were found, approve a fix loop (dev_manager + targeted qa re-review)",
-          "[B] If only majors/minors were found, decide which (if any) to address in a follow-up pass",
-          "[C] If clean, proceed to a docs pass (README, usage notes, manual DnD verification checklist)",
-          "[D] Declare the project complete and stop",
-          "[E] Stop here"
-        ]
+        "model": "claude-haiku-4-5"
       }
     ]
   },
-  "pass_num": 7
+  "pass_num": 8
 }

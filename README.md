@@ -1,144 +1,154 @@
 # Kanban Board
 
-A browser-based Kanban board application for organizing tasks across multiple boards and columns. All state is persisted locally in the browser's localStorage — no backend or server required. Built with TypeScript, Vite, and vanilla HTML/CSS.
+A lightweight, browser-based Kanban board application. Create and manage multiple boards with customizable columns and cards, all persisted to the browser's localStorage. No backend, no external UI frameworks—pure TypeScript and vanilla DOM.
 
 ## Features
 
-- **Multiple boards** — Create, rename, and delete boards via a sidebar
-- **Customizable columns** — Add, rename, delete, and reorder columns within each board
-- **Task cards** — Create cards with a title, optional description, and color tag; edit and delete as needed
-- **Drag-and-drop** — Reorder columns or move cards within/between columns
-- **Full persistence** — All data saved to localStorage and restored on page reload
-- **Pure frontend** — No server, no backend API, no external runtime dependencies
+- **Multiple Boards** — create, rename, and delete boards; switch between them instantly
+- **Customizable Columns** — add columns to organize workflow stages, reorder them via drag-and-drop
+- **Task Cards** — create cards with a title, description, and optional color tag; edit or delete as needed
+- **Drag-and-Drop** — reorder cards within a column, move cards between columns, or rearrange columns
+- **Persistent Storage** — all state survives page reloads via localStorage
+- **No Backend** — runs entirely in the browser; no server or API calls required
 
 ## Setup
 
+### Prerequisites
+- Node.js 16+ and npm
+
+### Installation
 ```bash
-# Install dependencies
 npm install
-
-# Start the development server (runs on http://localhost:5173)
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview the production build locally
-npm run preview
 ```
+
+### Development Server
+```bash
+npm run dev
+```
+
+Opens a local dev server (typically at `http://localhost:5173`). The app reloads automatically as you edit source files.
+
+### Production Build
+```bash
+npm run build
+```
+
+Generates a bundled, optimized build in the `dist/` directory. Serve the contents of `dist/` with any static file server.
 
 ## Usage
 
-### Create a Board
-Click **+ Add board** at the bottom of the sidebar. Enter a board name and press Enter. The new board becomes active immediately.
+### Creating a Board
+Click **"+ Add board"** at the bottom of the sidebar. Enter a board name and press Enter. The new board becomes active immediately.
 
-### Manage Boards
-- **Switch board** — Click a board name in the sidebar to view it
-- **Rename board** — Click the rename icon on any board entry; press Enter to save or Escape to cancel
-- **Delete board** — Click the delete icon; confirm to remove the board and all its contents
+### Managing Boards
+- **Switch boards** — click a board name in the sidebar
+- **Rename** — click the rename icon next to a board name; press Enter to save or Escape to cancel
+- **Delete** — click the delete icon; confirm in the prompt
 
-### Manage Columns
-- **Add column** — Click **+ Add column** at the right edge of the column row
-- **Rename column** — Click the rename icon in the column header; press Enter to save or Escape to cancel
-- **Delete column** — Click the delete icon in the column header; confirm to remove the column and all its cards
-- **Reorder columns** — Drag any column header to a new position (drag-and-drop)
+### Creating Columns
+Within an active board, click **"+ Add column"** at the right end of the column row. Enter a column name and press Enter.
 
-### Manage Cards
-- **Add card** — Click **+ Add card** at the bottom of a column to open the card editor
-- **Edit card** — Click a card or the edit icon to open the card editor; modify title, description, and color
-- **Delete card** — Click the delete icon on a card; confirm to remove it
-- **Move card** — Drag a card to reorder it within the same column or drop it on a different column
-- **Set card color** — In the card editor, choose one of 8 colors or "none" (no color)
+### Managing Columns
+- **Rename** — click the rename icon in the column header; press Enter to save or Escape to cancel
+- **Delete** — click the delete icon; confirm the prompt
+- **Reorder** — drag a column header to move it left or right
 
-### Card Editor
-The card editor modal appears when you create or edit a card:
+### Creating Cards
+Click **"+ Add card"** at the bottom of a column. The card modal opens with fields for:
 - **Title** (required, max 100 characters)
 - **Description** (optional, max 2000 characters)
-- **Color picker** — 8 color swatches plus a "none" option
-- **Save** to persist changes or **Cancel** to discard
+- **Color tag** (choose one of 8 colors or leave untagged)
+
+Click **Save** to create the card or **Cancel** to discard.
+
+### Managing Cards
+- **Edit** — click a card or its edit icon to open the card modal with current values pre-filled
+- **Delete** — click the delete icon on a card; confirm the prompt
+- **Reorder** — drag a card up or down within its column
+- **Move to another column** — drag a card from one column and drop it in another
+
+### Storage & Persistence
+All data is automatically saved to your browser's localStorage whenever you create, edit, or delete any item. Reload the page—your boards and cards will be exactly as you left them.
 
 ## Development
 
-### Run Tests
+### Running Tests
 ```bash
-# Run all tests
-npm test
-
-# Run tests in watch mode
-npm test -- --watch
-
-# Run tests with coverage
-npm test -- --coverage
+npm run test
 ```
 
-Tests are written in Vitest using jsdom for DOM testing. Note: Drag-and-drop interactions are excluded from automated tests and should be verified manually.
+Runs the test suite once.
+
+### Watching Tests
+```bash
+npm run test:watch
+```
+
+Runs tests in watch mode; re-runs on file changes.
 
 ### Type Checking
 ```bash
-# Check TypeScript types (if configured)
 npm run type-check
 ```
 
+Checks TypeScript types without emitting code.
+
 ### Linting
 ```bash
-# Run linter (if configured)
 npm run lint
 ```
 
-## Architecture
+Runs ESLint on the source directory.
 
-The application is structured around three main entities:
+### Code Structure
+- `src/` — TypeScript source files
+- `src/main.ts` — entry point
+- `src/dom/` — DOM rendering and event handlers
+- `src/storage/` — localStorage persistence layer
+- `src/types/` — TypeScript type definitions
+- `src/utils/` — utility functions
 
-- **Board** — A container for columns, with a title and ordered list of column IDs
-- **Column** — A container for cards, with a parent board ID and ordered list of card IDs
-- **Card** — A task with title, optional description, optional color tag, and parent column ID
+### Test Coverage
+Tests cover:
+- **State management** — board, column, and card CRUD operations
+- **Storage** — localStorage persistence and integrity checks
+- **Business logic** — validation, ID generation, ordering semantics
+- **DOM rendering** — card, column, and board rendering; event binding
 
-All state is stored in the browser's localStorage under four keys (`kanban_v1_boards`, `kanban_v1_columns`, `kanban_v1_cards`, `kanban_v1_activeBoard`). The app loads state once on startup, then works from in-memory state for performance. Every mutation (create, update, delete, reorder) writes all four keys synchronously.
+Drag-and-drop interactions are excluded from automated tests and verified manually.
 
-Ordering is maintained by arrays of IDs (`Board.columnIds` and `Column.cardIds`), not by separate position fields. This simplifies reordering logic during drag-and-drop.
+### Building Documentation
+Documentation is maintained in plain Markdown files throughout the codebase. No generated docs are built; inline comments explain non-obvious logic.
 
-On startup, the app performs an integrity check to remove any orphaned IDs (e.g., a card ID in a column that no longer has that card), then writes the cleaned state back.
+## Architecture Notes
 
-## Storage
+### Data Model
+The app models three entities:
+- **Board** — contains an ordered list of columns
+- **Column** — contains an ordered list of cards
+- **Card** — contains a title, description, and optional color
 
-All data is persisted to the browser's localStorage with these keys:
+Order is determined by arrays of IDs (`columnIds` in a board, `cardIds` in a column), not positional integers.
 
-| Key | Content |
-|-----|---------|
-| `kanban_v1_boards` | JSON array of all Board objects |
-| `kanban_v1_columns` | JSON array of all Column objects |
-| `kanban_v1_cards` | JSON array of all Card objects |
-| `kanban_v1_activeBoard` | ID of the currently active board (or `null`) |
+### Storage Contract
+State is persisted across four localStorage keys:
+- `kanban_v1_boards` — all boards
+- `kanban_v1_columns` — all columns
+- `kanban_v1_cards` — all cards
+- `kanban_v1_activeBoard` — the currently active board ID (or null)
 
-To clear all data, run the following in the browser console:
-```javascript
-localStorage.removeItem('kanban_v1_boards');
-localStorage.removeItem('kanban_v1_columns');
-localStorage.removeItem('kanban_v1_cards');
-localStorage.removeItem('kanban_v1_activeBoard');
-```
+The `_v1_` segment enables future schema migrations without breaking existing data. On startup, the app performs an integrity check to remove orphaned references and corrupt data.
 
-Then reload the page.
+### No Frameworks
+The DOM is built and updated via vanilla JavaScript. Event handlers are attached via `addEventListener`. State is managed in memory with explicit writes to localStorage after each mutation.
 
-## Scope and Limitations
+## Limitations
 
-This is a v1 MVP. The following are out of scope:
+- **Desktop only** — no responsive layout for mobile or tablet
+- **Single device** — no multi-device sync; data is local to the browser
+- **No undo/redo** — deletions are final
+- **No advanced features** — no due dates, checklists, search, or filtering in v1
 
-- Due dates, checklists, and subtasks
-- Multiple tags/labels (only one color tag per card)
-- Search and filtering
-- Undo/redo
-- Multi-device sync or cloud export/import
-- User accounts or authentication
-- Keyboard shortcuts beyond standard form inputs
-- Responsive mobile layout (desktop only)
+## License
 
-## Browser Compatibility
-
-Works in all modern browsers that support:
-- ES2020+
-- localStorage
-- Drag and Drop API
-- CSS Grid and Flexbox
-
-Tested on Chrome, Firefox, Safari, and Edge (latest versions).
+MIT

@@ -1,6 +1,6 @@
 {
   "total": 8.0,
-  "spent": 4.072335,
+  "spent": 4.372849,
   "status": "ok",
   "calls": [
     {
@@ -576,6 +576,48 @@
       "cache_read_tokens": 14826,
       "cost": 0.028113,
       "timestamp": "2026-05-03T23:56:27.232095+00:00"
+    },
+    {
+      "id": "call_0d083817",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_8",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 50,
+      "output_tokens": 462,
+      "cache_creation_tokens": 12284,
+      "cache_read_tokens": 0,
+      "cost": 0.265725,
+      "timestamp": "2026-05-03T23:56:43.517130+00:00"
+    },
+    {
+      "id": "call_9c7b1ef4",
+      "agent_role": "top_level_agent",
+      "agent_instance": "tla_status_check",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-haiku-4-5",
+      "input_tokens": 2872,
+      "output_tokens": 405,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.014691,
+      "timestamp": "2026-05-03T23:56:49.010689+00:00"
+    },
+    {
+      "id": "call_bb75e953",
+      "agent_role": "docs_writer",
+      "agent_instance": "docs_writer_0",
+      "spawned_by": "orchestrator",
+      "tier": 5,
+      "model": "claude-haiku-4-5-20251001",
+      "input_tokens": 13179,
+      "output_tokens": 1931,
+      "cache_creation_tokens": 50,
+      "cache_read_tokens": 22264,
+      "cost": 0.020098,
+      "timestamp": "2026-05-03T23:57:07.761760+00:00"
     }
   ]
 }
