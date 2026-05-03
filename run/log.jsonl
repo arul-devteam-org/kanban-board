@@ -14,3 +14,13 @@
 {"timestamp": "2026-05-03T23:09:28.907849+00:00", "type": "checkpoint_start", "name": "brief_confirmation"}
 {"timestamp": "2026-05-03T23:09:41.695236+00:00", "type": "checkpoint_response", "name": "brief_confirmation", "response": "A"}
 {"timestamp": "2026-05-03T23:09:41.695619+00:00", "type": "pass_complete", "pass": 1, "completed": 2}
+{"timestamp": "2026-05-03T23:09:44.906600+00:00", "type": "git_pushed", "pass": 1, "branch": "main"}
+{"timestamp": "2026-05-03T23:09:49.423310+00:00", "type": "pass_summary_response", "pass": 1, "response": "A"}
+{"timestamp": "2026-05-03T23:09:58.153631+00:00", "type": "agent_call", "instance_id": "top_level_agent_2", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 53, "output_tokens": 700, "cost": 0.07647675000000001, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:58.179875+00:00", "type": "pass_start", "pass": 2, "commit": "8b8bd442722763e07af930ea5f8e217f9ac69888"}
+{"timestamp": "2026-05-03T23:09:58.180667+00:00", "type": "agent_start", "instance_id": "pm_1", "role": "pm", "model": "claude-sonnet-4-6"}
+{"timestamp": "2026-05-03T23:11:31.802350+00:00", "type": "agent_call", "instance_id": "pm_1", "role": "pm", "model": "claude-sonnet-4-6", "input_tokens": 1298, "output_tokens": 6013, "cost": 0.09408899999999999, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:11:31.803104+00:00", "type": "file_written", "aid": "pm_1", "path": "decisions/spec.md"}
+{"timestamp": "2026-05-03T23:11:31.803565+00:00", "type": "checkpoint_start", "name": "spec_approval"}
+{"timestamp": "2026-05-03T23:12:02.333236+00:00", "type": "checkpoint_response", "name": "spec_approval", "response": "A"}
+{"timestamp": "2026-05-03T23:12:02.333668+00:00", "type": "pass_complete", "pass": 2, "completed": 2}

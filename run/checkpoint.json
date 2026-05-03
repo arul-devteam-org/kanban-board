@@ -6,35 +6,37 @@
       {
         "action": "spawn",
         "role": "pm",
-        "instance_id": "pm_brief_writer",
+        "instance_id": "pm_1",
         "depends_on": [],
         "context": {
-          "documents": [],
-          "inline": "Write the file decisions/brief.md with the exact content provided below. Do not produce a spec, do not expand or interpret \u2014 your sole task on this call is to create decisions/brief.md verbatim from the content below, then stop. The full spec will be produced on a later call.\n\n--- BEGIN FILE CONTENT FOR decisions/brief.md ---\n\n# Project Brief: Kanban Board\n\n## Core Goal\nA browser-based Kanban board application, pure frontend, with all state persisted in the browser's localStorage. No backend, no frameworks, no external runtime dependencies beyond what Vite provides for the build.\n\n## MVP Scope\n\n### Boards\n- Multiple boards, managed via a sidebar\n- Create, rename, and delete boards\n- Sidebar allows switching the active board\n\n### Columns\n- Each board has customizable columns\n- Add, rename, delete columns\n- Reorder columns within a board (drag-and-drop)\n\n### Cards\n- Cards belong to a column\n- Card fields: title (required), description (optional), color tag (optional)\n- Create, edit, delete cards\n- Drag-and-drop: reorder within a column, move between columns\n\n### Persistence\n- All state (boards, columns, cards, ordering) persisted to localStorage\n- State survives full page reload\n- No server, no sync, no export/import in v1\n\n## Tech Stack\n- TypeScript\n- Vite (dev server via `npm run dev`, production bundle via `npm run build`)\n- Vitest + jsdom for testing\n- No UI framework (no React, Vue, Svelte, etc.)\n- No CSS framework required; plain CSS or CSS modules at the architect's discretion\n\n## Testing Posture\n- Unit tests for state management, storage layer, and business logic\n- DOM-integration tests via jsdom for rendering and event handlers\n- Drag-and-drop interactions are explicitly excluded from automated tests; manual verification only\n\n## Confirmed Constraints\n- Pure frontend \u2014 no backend code, no API calls\n- localStorage is the only persistence mechanism\n- TypeScript compiled output, bundled by Vite\n- Single-page application; no routing library required (in-app state determines active board)\n\n## Out of Scope for v1\n- Due dates\n- Labels or tags beyond a single color tag per card\n- Checklists or subtasks\n- Search or filtering\n- Undo/redo\n- Multi-device sync or cloud persistence\n- Export/import of board data\n- User accounts or authentication\n- Keyboard-driven interaction beyond standard form inputs\n\n## Key Clarifications from Intake\n- Card model is intentionally minimal: title + description + color tag only.\n- Drag-and-drop covers three cases: cards within a column, cards across columns, and columns within a board. Boards themselves are not draggable in the sidebar for v1.\n- Boards are managed via a sidebar (not a dropdown or separate page) and support rename and delete.\n- Build tooling is Vite \u2014 full dev server and bundled production output, not bare `tsc`.\n- Drag-and-drop is excluded from the automated test suite by explicit decision; the rest of the app should be well-tested.\n\n--- END FILE CONTENT FOR decisions/brief.md ---\n"
+          "documents": [
+            "decisions/brief.md"
+          ],
+          "inline": "Produce the full specification for the Kanban board project based on the brief. Cover: (1) data model \u2014 Board, Column, Card entities with their fields, IDs, and ordering semantics; (2) user stories for all CRUD operations on boards, columns, and cards; (3) UI/interaction spec for the sidebar, board view, column rendering, card rendering, and the modal/inline editing flows; (4) drag-and-drop behaviour for cards-in-column, cards-across-columns, and columns-in-board (specify the expected behaviour even though it won't be auto-tested); (5) localStorage persistence contract \u2014 key naming, schema versioning hook, when writes happen; (6) acceptance criteria for each user story. Keep it tight \u2014 this is an MVP, not a product spec."
         },
-        "model": "claude-haiku-4-5"
+        "model": "claude-sonnet-4-6"
       },
       {
         "action": "checkpoint",
-        "name": "brief_confirmation",
+        "name": "spec_approval",
         "depends_on": [
-          "pm_brief_writer"
+          "pm_1"
         ],
-        "summary": "decisions/brief.md has been written, capturing the project: a pure-frontend Kanban board built with TypeScript and Vite, persisting everything to localStorage. MVP covers multi-board management via a sidebar, customizable columns, cards with title/description/color, and drag-and-drop for cards (within/between columns) and columns (within a board). Testing uses Vitest + jsdom for logic and DOM, with drag-and-drop excluded from automated tests by your decision.",
+        "summary": "The PM has produced the full specification covering the data model, user stories, UI behaviour, drag-and-drop semantics, and localStorage persistence contract for the Kanban board MVP.",
         "key_decisions": [
-          "Card model is minimal for v1: title + description + optional color tag only \u2014 no due dates, labels, or checklists",
-          "Drag-and-drop scope: cards within/across columns, and column reordering within a board; boards in the sidebar are not draggable",
-          "Build is Vite (full dev server + bundled output), not bare tsc; tests via Vitest + jsdom",
-          "Drag-and-drop is explicitly excluded from automated tests \u2014 manual verification only",
-          "Out of scope for v1: search, undo, export/import, sync, accounts"
+          "Data model shape and ID strategy (Board, Column, Card)",
+          "localStorage key naming and schema versioning approach",
+          "Drag-and-drop expected behaviour (manual-test only, but spec'd)",
+          "Editing flow \u2014 modal vs inline for cards and columns",
+          "Acceptance criteria coverage across all CRUD operations"
         ],
         "options": [
-          "[A] Approve the brief and proceed to full spec (PM)",
-          "[B] Request changes to the brief before proceeding",
+          "[A] Approve spec and proceed to architecture",
+          "[B] Request changes to the spec",
           "[C] Stop here"
         ]
       }
     ]
   },
-  "pass_num": 1
+  "pass_num": 2
 }
