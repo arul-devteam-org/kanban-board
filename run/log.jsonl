@@ -306,3 +306,11 @@
 {"timestamp": "2026-05-03T23:56:07.910681+00:00", "type": "nested_plan_complete", "instance_id": "qa_manager_2", "completed_count": 1}
 {"timestamp": "2026-05-03T23:56:07.911064+00:00", "type": "nested_plan_complete", "instance_id": "qa_manager_2", "completed_count": 9}
 {"timestamp": "2026-05-03T23:56:07.911558+00:00", "type": "checkpoint_start", "name": "pass_summary"}
+{"timestamp": "2026-05-03T23:56:09.366075+00:00", "type": "checkpoint_response", "name": "pass_summary", "response": "A"}
+{"timestamp": "2026-05-03T23:56:09.366392+00:00", "type": "pass_complete", "pass": 7, "completed": 2}
+{"timestamp": "2026-05-03T23:56:11.125339+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/brief.md"}
+{"timestamp": "2026-05-03T23:56:11.125825+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/spec.md"}
+{"timestamp": "2026-05-03T23:56:11.126089+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/architecture.md"}
+{"timestamp": "2026-05-03T23:56:23.940913+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "write_file", "path": "README.md"}
+{"timestamp": "2026-05-03T23:56:27.232797+00:00", "type": "agent_call", "instance_id": "docs_writer_0", "role": "docs_writer", "model": "claude-haiku-4-5-20251001", "input_tokens": 14651, "output_tokens": 1942, "cost": 0.02811288, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:56:27.233062+00:00", "type": "docs_written", "files": ["README.md"]}
