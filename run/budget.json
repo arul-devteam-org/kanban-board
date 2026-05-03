@@ -1,0 +1,91 @@
+{
+  "total": 8.0,
+  "spent": 0.718495,
+  "status": "ok",
+  "calls": [
+    {
+      "id": "call_e2a50fef",
+      "agent_role": "budget_manager",
+      "agent_instance": "budget_manager_0",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 1795,
+      "output_tokens": 1932,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.034365,
+      "timestamp": "2026-05-03T23:06:50.077397+00:00"
+    },
+    {
+      "id": "call_425668a6",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_0",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 109,
+      "output_tokens": 477,
+      "cache_creation_tokens": 3742,
+      "cache_read_tokens": 0,
+      "cost": 0.107573,
+      "timestamp": "2026-05-03T23:07:23.636771+00:00"
+    },
+    {
+      "id": "call_20d9390b",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_0",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 750,
+      "output_tokens": 2217,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 3742,
+      "cost": 0.183138,
+      "timestamp": "2026-05-03T23:09:00.317516+00:00"
+    },
+    {
+      "id": "call_6582fe0a",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_0",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 3162,
+      "output_tokens": 1550,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 3742,
+      "cost": 0.169293,
+      "timestamp": "2026-05-03T23:09:11.117561+00:00"
+    },
+    {
+      "id": "call_ae9e8ee7",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_0",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 4761,
+      "output_tokens": 1766,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 3742,
+      "cost": 0.209478,
+      "timestamp": "2026-05-03T23:09:25.682516+00:00"
+    },
+    {
+      "id": "call_3b3d2929",
+      "agent_role": "pm",
+      "agent_instance": "pm_brief_writer",
+      "spawned_by": "orchestrator",
+      "tier": 2,
+      "model": "claude-haiku-4-5",
+      "input_tokens": 1203,
+      "output_tokens": 736,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 0,
+      "cost": 0.014649,
+      "timestamp": "2026-05-03T23:09:28.906187+00:00"
+    }
+  ]
+}

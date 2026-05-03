@@ -1,0 +1,16 @@
+{"timestamp": "2026-05-03T23:06:50.077916+00:00", "type": "agent_call", "instance_id": "budget_manager_0", "role": "budget_manager", "model": "claude-sonnet-4-6", "input_tokens": 1795, "output_tokens": 1932, "cost": 0.034365, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:07:14.253255+00:00", "type": "budget_set", "total": 8.0}
+{"timestamp": "2026-05-03T23:07:23.637209+00:00", "type": "agent_call", "instance_id": "top_level_agent_0", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 109, "output_tokens": 477, "cost": 0.1075725, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:00.318055+00:00", "type": "agent_call", "instance_id": "top_level_agent_0", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 750, "output_tokens": 2217, "cost": 0.183138, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:00.320251+00:00", "type": "work_plan_invalid", "error": "Action 'scribe_brief' uses unknown role 'scribe' with no system_prompt. Either use a known role (['architect', 'budget_manager', 'debug_manager', 'debug_worker', 'dev_manager', 'dev_worker', 'docs_writer', 'integrator', 'pm', 'qa_manager', 'release_summarizer', 'reviewer', 'test_worker', 'top_level_agent']) or provide a system_prompt in the action's context."}
+{"timestamp": "2026-05-03T23:09:11.118122+00:00", "type": "agent_call", "instance_id": "top_level_agent_0", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 3162, "output_tokens": 1550, "cost": 0.169293, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:11.118394+00:00", "type": "work_plan_invalid", "error": "Action '' missing 'role' field"}
+{"timestamp": "2026-05-03T23:09:25.683128+00:00", "type": "agent_call", "instance_id": "top_level_agent_0", "role": "top_level_agent", "model": "claude-opus-4-7", "input_tokens": 4761, "output_tokens": 1766, "cost": 0.20947800000000003, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:25.683449+00:00", "type": "work_plan_received", "action_count": 2}
+{"timestamp": "2026-05-03T23:09:25.714152+00:00", "type": "pass_start", "pass": 1, "commit": "f5dcb5927aa0513e2d4b72ba4d11d12e7c8fcb6b"}
+{"timestamp": "2026-05-03T23:09:25.715298+00:00", "type": "agent_start", "instance_id": "pm_brief_writer", "role": "pm", "model": "claude-haiku-4-5"}
+{"timestamp": "2026-05-03T23:09:28.906782+00:00", "type": "agent_call", "instance_id": "pm_brief_writer", "role": "pm", "model": "claude-haiku-4-5", "input_tokens": 1203, "output_tokens": 736, "cost": 0.014648999999999999, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:09:28.907455+00:00", "type": "file_written", "aid": "pm_brief_writer", "path": "decisions/brief.md"}
+{"timestamp": "2026-05-03T23:09:28.907849+00:00", "type": "checkpoint_start", "name": "brief_confirmation"}
+{"timestamp": "2026-05-03T23:09:41.695236+00:00", "type": "checkpoint_response", "name": "brief_confirmation", "response": "A"}
+{"timestamp": "2026-05-03T23:09:41.695619+00:00", "type": "pass_complete", "pass": 1, "completed": 2}
