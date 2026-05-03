@@ -131,3 +131,8 @@
 {"timestamp": "2026-05-03T23:16:20.551964+00:00", "type": "checkpoint_start", "name": "architecture_approval"}
 {"timestamp": "2026-05-03T23:16:20.552590+00:00", "type": "checkpoint_response", "name": "architecture_approval", "response": "A"}
 {"timestamp": "2026-05-03T23:16:20.552871+00:00", "type": "pass_complete", "pass": 3, "completed": 2}
+{"timestamp": "2026-05-03T23:16:23.600952+00:00", "type": "git_pushed", "pass": 3, "branch": "main"}
+{"timestamp": "2026-05-03T23:21:26.353576+00:00", "type": "pass_start", "pass": 3, "commit": "e26edc29b892f4aaf4eff779b17ed0d21b1286cd"}
+{"timestamp": "2026-05-03T23:21:26.354618+00:00", "type": "agent_start", "instance_id": "architect_1", "role": "architect", "model": "claude-sonnet-4-5"}
+{"timestamp": "2026-05-03T23:23:49.886484+00:00", "type": "agent_call", "instance_id": "architect_1", "role": "architect", "model": "claude-sonnet-4-5", "input_tokens": 674, "output_tokens": 8096, "cost": 0.15107700000000002, "budget_status": "ok"}
+{"timestamp": "2026-05-03T23:23:49.887157+00:00", "type": "checkpoint_start", "name": "architecture_approval"}
