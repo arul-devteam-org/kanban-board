@@ -5,78 +5,39 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "architect",
-        "instance_id": "architect_modules_1",
+        "role": "integrator",
+        "instance_id": "integrator_1",
         "depends_on": [],
         "context": {
           "documents": [
             "decisions/brief.md",
             "decisions/spec.md",
-            "decisions/architecture.md",
-            "decisions/budget.md"
+            "decisions/architecture.md"
           ],
-          "inline": "Produce the module-level decomposition document at decisions/modules.md. For each module, specify: file path, exported API (function signatures with types), dependencies on other modules, and a one-paragraph description of responsibility. This is the contract that dev_manager will use to assign parallel work to dev workers, so module boundaries must be clean and APIs must be precise enough that workers can implement modules independently without coordination. Cover: storage layer (localStorage adapter, schema versioning, integrity check), state layer (in-memory store, mutations for boards/columns/cards, ordering operations), UUID utility, color constants, DOM rendering modules (sidebar, board view, column, card, modal, inline-rename), event wiring, and app bootstrap. Drag-and-drop wiring must be a separate module since it is excluded from tests. Indicate for each module whether it is unit-testable, jsdom-integration-testable, or excluded from automated tests."
+          "inline": "Pass 6 begins now. Pass 5 completed the dev work and QA review for the previous module batch with passing results. Your job: read the project source tree, the architecture document, and the run/checkpoint.json to determine the current integration state. Produce an integration status report covering: (1) which modules are complete and integrated, (2) which modules from the architecture are still missing or stubbed, (3) any cross-module wiring gaps (e.g., state-to-DOM, storage-to-state, modal-to-state), (4) whether the application can currently bootstrap end-to-end (entry point loads, renders empty-state, accepts board creation), and (5) the smallest next slice of work that would move the app closer to a runnable MVP. Do not write code \u2014 produce a report only."
         },
-        "model": "claude-sonnet-4-6"
-      },
-      {
-        "action": "spawn",
-        "role": "dev_manager",
-        "instance_id": "dev_manager_1",
-        "depends_on": [
-          "architect_modules_1"
-        ],
-        "context": {
-          "documents": [
-            "decisions/brief.md",
-            "decisions/spec.md",
-            "decisions/architecture.md",
-            "decisions/budget.md",
-            "decisions/modules.md"
-          ],
-          "inline": "First pass implementation of the Kanban board MVP. Use decisions/modules.md as the work breakdown. Spawn dev workers in parallel where modules are independent; sequence where there are dependencies. Workers must produce TypeScript source files plus their corresponding Vitest test files (excluding drag-and-drop interactions per the brief \u2014 those modules ship without automated tests). Ensure project scaffolding is in place: package.json, tsconfig.json, vite.config.ts, vitest.config (with jsdom environment), index.html, and the entry point. Stay within the per-pass budget allocation defined in decisions/budget.md \u2014 prefer Haiku for straightforward modules, reserve Sonnet for the trickier state mutation logic and integrity-check code. Aggregate worker results and report any blockers."
-        },
-        "model": "claude-sonnet-4-6"
-      },
-      {
-        "action": "spawn",
-        "role": "qa_manager",
-        "instance_id": "qa_manager_1",
-        "depends_on": [
-          "dev_manager_1"
-        ],
-        "context": {
-          "documents": [
-            "decisions/brief.md",
-            "decisions/spec.md",
-            "decisions/architecture.md",
-            "decisions/modules.md"
-          ],
-          "inline": "Review and test the first-pass implementation. Spawn reviewers covering: code quality and adherence to the architecture, spec compliance against the 14 user stories (US-012/013/014 acceptance is manual-only \u2014 verify only the underlying state mutations are correct, not the drag interactions), test coverage of state and storage layers, and the localStorage integrity-check behaviour. Run the test suite and report pass/fail. Aggregate blockers, majors, and minors. Blockers will trigger a fix iteration; majors/minors will be surfaced to the human at the pass summary."
-        },
-        "model": "claude-sonnet-4-6"
+        "model": "claude-sonnet-4-5"
       },
       {
         "action": "checkpoint",
         "name": "pass_summary",
         "depends_on": [
-          "qa_manager_1"
+          "integrator_1"
         ],
-        "summary": "First implementation pass complete. The architect produced a module-level decomposition, dev_manager coordinated parallel workers to build the storage layer, state layer, DOM rendering, modals, inline-rename, drag-and-drop wiring, and app bootstrap, and qa_manager reviewed code quality, spec compliance against the 14 user stories, and ran the Vitest suite. Drag-and-drop modules ship without automated tests by design.",
+        "summary": "Pass 6 ran an integration review to determine the true state of the codebase before committing to another build pass. The integrator's report identifies what is complete, what is missing, and the smallest next slice of work to push the app toward a runnable MVP.",
         "key_decisions": [
-          "Module decomposition was authored by the architect before dev work began, so workers had clean contracts and could run in parallel",
-          "Dev_manager allocated models per module complexity to stay within the per-pass budget",
-          "QA reviewed state mutations underlying drag-and-drop even though the interactions themselves are manual-verify only",
-          "Any blockers from review will trigger a targeted fix iteration; majors/minors are surfaced here for your decision"
+          "Integration review run before planning further dev work to avoid building modules out of order",
+          "Next pass scope will be chosen based on the integrator's recommended slice",
+          "No code changes were made in this pass"
         ],
         "options": [
-          "[A] Approve and proceed \u2014 if blockers exist, run a fix iteration; otherwise move to a polish/manual-QA pass",
-          "[B] Address specific majors or minors before moving on (tell me which)",
-          "[C] Request changes to scope or approach before continuing",
+          "[A] Approve the integrator's recommended next slice and run a full dev+QA pass on it",
+          "[B] Override the recommendation \u2014 tell me a different focus area",
+          "[C] Run a manual smoke test first (npm run dev) before any further dev work",
           "[D] Stop here"
         ]
       }
     ]
   },
-  "pass_num": 5
+  "pass_num": 6
 }
