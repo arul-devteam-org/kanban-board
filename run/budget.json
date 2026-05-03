@@ -1,6 +1,6 @@
 {
   "total": 8.0,
-  "spent": 1.833536,
+  "spent": 2.546378,
   "status": "ok",
   "calls": [
     {
@@ -184,6 +184,76 @@
       "cache_read_tokens": 0,
       "cost": 0.081371,
       "timestamp": "2026-05-03T23:27:15.645311+00:00"
+    },
+    {
+      "id": "call_1db9ff4f",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_5",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 50,
+      "output_tokens": 1713,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 12284,
+      "cost": 0.147651,
+      "timestamp": "2026-05-03T23:27:46.484971+00:00"
+    },
+    {
+      "id": "call_6cc57ed2",
+      "agent_role": "architect",
+      "agent_instance": "architect_modules_1",
+      "spawned_by": "orchestrator",
+      "tier": 2,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 203,
+      "output_tokens": 7266,
+      "cache_creation_tokens": 7395,
+      "cache_read_tokens": 0,
+      "cost": 0.13733,
+      "timestamp": "2026-05-03T23:29:24.759374+00:00"
+    },
+    {
+      "id": "call_8d1097b6",
+      "agent_role": "architect",
+      "agent_instance": "architect_modules_1",
+      "spawned_by": "orchestrator",
+      "tier": 2,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3,
+      "output_tokens": 8096,
+      "cache_creation_tokens": 200,
+      "cache_read_tokens": 7395,
+      "cost": 0.124418,
+      "timestamp": "2026-05-03T23:33:03.139346+00:00"
+    },
+    {
+      "id": "call_79e7748b",
+      "agent_role": "dev_manager",
+      "agent_instance": "dev_manager_1",
+      "spawned_by": "orchestrator",
+      "tier": 3,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 3,
+      "output_tokens": 8096,
+      "cache_creation_tokens": 171,
+      "cache_read_tokens": 15255,
+      "cost": 0.126667,
+      "timestamp": "2026-05-03T23:34:49.570612+00:00"
+    },
+    {
+      "id": "call_b9b4dfaa",
+      "agent_role": "qa_manager",
+      "agent_instance": "qa_manager_1",
+      "spawned_by": "orchestrator",
+      "tier": 3,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 129,
+      "output_tokens": 8096,
+      "cache_creation_tokens": 14653,
+      "cache_read_tokens": 0,
+      "cost": 0.176776,
+      "timestamp": "2026-05-03T23:36:42.371426+00:00"
     }
   ]
 }

@@ -5,39 +5,78 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "budget_manager",
-        "instance_id": "budget_manager_1",
+        "role": "architect",
+        "instance_id": "architect_modules_1",
         "depends_on": [],
         "context": {
           "documents": [
             "decisions/brief.md",
             "decisions/spec.md",
-            "decisions/architecture.md"
+            "decisions/architecture.md",
+            "decisions/budget.md"
           ],
-          "inline": "Produce a budget plan for the first build pass of this Kanban board project. The architecture document defines the module breakdown, file layout, and testing approach. Estimate worker counts (dev workers, reviewers, qa workers), model assignments (Haiku vs Sonnet), and a cost breakdown for: dev_manager + dev workers (initial build), qa_manager + reviewers, qa_manager + qa workers (test execution), and a debug_manager reserve for the review iteration loop. Note that drag-and-drop is excluded from automated tests, so qa scope is reduced accordingly. Output the plan as decisions/budget.md."
+          "inline": "Produce the module-level decomposition document at decisions/modules.md. For each module, specify: file path, exported API (function signatures with types), dependencies on other modules, and a one-paragraph description of responsibility. This is the contract that dev_manager will use to assign parallel work to dev workers, so module boundaries must be clean and APIs must be precise enough that workers can implement modules independently without coordination. Cover: storage layer (localStorage adapter, schema versioning, integrity check), state layer (in-memory store, mutations for boards/columns/cards, ordering operations), UUID utility, color constants, DOM rendering modules (sidebar, board view, column, card, modal, inline-rename), event wiring, and app bootstrap. Drag-and-drop wiring must be a separate module since it is excluded from tests. Indicate for each module whether it is unit-testable, jsdom-integration-testable, or excluded from automated tests."
         },
-        "model": "claude-sonnet-4-5"
+        "model": "claude-sonnet-4-6"
+      },
+      {
+        "action": "spawn",
+        "role": "dev_manager",
+        "instance_id": "dev_manager_1",
+        "depends_on": [
+          "architect_modules_1"
+        ],
+        "context": {
+          "documents": [
+            "decisions/brief.md",
+            "decisions/spec.md",
+            "decisions/architecture.md",
+            "decisions/budget.md",
+            "decisions/modules.md"
+          ],
+          "inline": "First pass implementation of the Kanban board MVP. Use decisions/modules.md as the work breakdown. Spawn dev workers in parallel where modules are independent; sequence where there are dependencies. Workers must produce TypeScript source files plus their corresponding Vitest test files (excluding drag-and-drop interactions per the brief \u2014 those modules ship without automated tests). Ensure project scaffolding is in place: package.json, tsconfig.json, vite.config.ts, vitest.config (with jsdom environment), index.html, and the entry point. Stay within the per-pass budget allocation defined in decisions/budget.md \u2014 prefer Haiku for straightforward modules, reserve Sonnet for the trickier state mutation logic and integrity-check code. Aggregate worker results and report any blockers."
+        },
+        "model": "claude-sonnet-4-6"
+      },
+      {
+        "action": "spawn",
+        "role": "qa_manager",
+        "instance_id": "qa_manager_1",
+        "depends_on": [
+          "dev_manager_1"
+        ],
+        "context": {
+          "documents": [
+            "decisions/brief.md",
+            "decisions/spec.md",
+            "decisions/architecture.md",
+            "decisions/modules.md"
+          ],
+          "inline": "Review and test the first-pass implementation. Spawn reviewers covering: code quality and adherence to the architecture, spec compliance against the 14 user stories (US-012/013/014 acceptance is manual-only \u2014 verify only the underlying state mutations are correct, not the drag interactions), test coverage of state and storage layers, and the localStorage integrity-check behaviour. Run the test suite and report pass/fail. Aggregate blockers, majors, and minors. Blockers will trigger a fix iteration; majors/minors will be surfaced to the human at the pass summary."
+        },
+        "model": "claude-sonnet-4-6"
       },
       {
         "action": "checkpoint",
-        "name": "budget_approval",
+        "name": "pass_summary",
         "depends_on": [
-          "budget_manager_1"
+          "qa_manager_1"
         ],
-        "summary": "The budget manager has produced a budget plan for the first build pass, covering dev workers, reviewers, qa workers, and a debug reserve. This is the last gate before any code is written.",
+        "summary": "First implementation pass complete. The architect produced a module-level decomposition, dev_manager coordinated parallel workers to build the storage layer, state layer, DOM rendering, modals, inline-rename, drag-and-drop wiring, and app bootstrap, and qa_manager reviewed code quality, spec compliance against the 14 user stories, and ran the Vitest suite. Drag-and-drop modules ship without automated tests by design.",
         "key_decisions": [
-          "Worker counts and parallelism for the dev tier",
-          "Model assignments (where Haiku is used vs Sonnet)",
-          "Reserve allocated for the review iteration loop / debug",
-          "Whether the projected pass cost fits comfortably within remaining budget"
+          "Module decomposition was authored by the architect before dev work began, so workers had clean contracts and could run in parallel",
+          "Dev_manager allocated models per module complexity to stay within the per-pass budget",
+          "QA reviewed state mutations underlying drag-and-drop even though the interactions themselves are manual-verify only",
+          "Any blockers from review will trigger a targeted fix iteration; majors/minors are surfaced here for your decision"
         ],
         "options": [
-          "[A] Approve budget and proceed to dev_manager (start the build)",
-          "[B] Request budget adjustments (narrow scope, change model mix, etc.)",
-          "[C] Stop here"
+          "[A] Approve and proceed \u2014 if blockers exist, run a fix iteration; otherwise move to a polish/manual-QA pass",
+          "[B] Address specific majors or minors before moving on (tell me which)",
+          "[C] Request changes to scope or approach before continuing",
+          "[D] Stop here"
         ]
       }
     ]
   },
-  "pass_num": 4
+  "pass_num": 5
 }
