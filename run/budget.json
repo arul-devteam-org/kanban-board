@@ -1,6 +1,6 @@
 {
   "total": 8.0,
-  "spent": 2.928101,
+  "spent": 2.953967,
   "status": "ok",
   "calls": [
     {
@@ -282,6 +282,20 @@
       "cache_read_tokens": 46457,
       "cost": 0.095508,
       "timestamp": "2026-05-03T23:49:09.844161+00:00"
+    },
+    {
+      "id": "call_80ec3c58",
+      "agent_role": "docs_writer",
+      "agent_instance": "docs_writer_0",
+      "spawned_by": "orchestrator",
+      "tier": 5,
+      "model": "claude-haiku-4-5-20251001",
+      "input_tokens": 13091,
+      "output_tokens": 1686,
+      "cache_creation_tokens": 7463,
+      "cache_read_tokens": 14826,
+      "cost": 0.025866,
+      "timestamp": "2026-05-03T23:49:35.648979+00:00"
     }
   ]
 }
