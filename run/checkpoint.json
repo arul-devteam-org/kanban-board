@@ -5,16 +5,39 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "top_level_agent",
-        "instance_id": "tla_status_check",
+        "role": "architect",
+        "instance_id": "architect_1",
         "depends_on": [],
         "context": {
-          "documents": [],
-          "inline": "ERROR: I am the top_level_agent and was just told 'Pass 7 complete. Continue building \u2014 produce the next work plan.' However, I do not have visibility into the current project state in this turn \u2014 specifically: which user stories have been implemented, what the last pass focused on, what the qa_manager_2 aggregate reported (blockers vs. majors/minors), and whether the human has directed what the next pass should cover.\n\nI cannot autonomously decide to 'continue building' without knowing what remains. The brief and spec are large (14 user stories across boards, columns, cards, persistence, and drag-and-drop). Producing a work plan blindly risks duplicating completed work or missing the human's intent for this pass.\n\nI need the orchestrator to surface: (1) the run/checkpoint.json contents, (2) the qa_manager_2 aggregate from pass 7, (3) the most recent pass_summary checkpoint and the human's response to it. Without that, I should not spawn agents."
+          "documents": [
+            "decisions/brief.md",
+            "decisions/spec.md"
+          ],
+          "inline": "Design the technical architecture for this Kanban board application. Key considerations:\n\n1. **Module structure** \u2014 define how the codebase is organised (e.g., state/, storage/, ui/, dom/, types/). Files should be small and single-purpose.\n2. **State management** \u2014 design a simple in-memory store (no framework). Define the state shape, mutation API, and how the UI subscribes/re-renders. Choose between full re-render vs targeted DOM updates and justify briefly.\n3. **Storage layer** \u2014 wrap localStorage behind a typed interface. Cover: read-on-startup, write-on-every-mutation, JSON parse failure handling, QuotaExceededError handling, integrity check (orphan removal per spec).\n4. **Rendering approach** \u2014 no framework, no virtual DOM. Define how DOM is built and updated. Document what is rendered imperatively vs replaced wholesale.\n5. **Drag-and-drop** \u2014 design using native HTML5 DnD API. Isolate DnD code so it does not pollute the rest (DnD is excluded from tests).\n6. **Modal** \u2014 single global modal element reused for create/edit card. Define open/close lifecycle.\n7. **Inline rename** \u2014 define a reusable helper for the rename pattern (used by boards and columns).\n8. **Vite project layout** \u2014 index.html, src/main.ts entry, src/styles.css (or modules), src/types.ts.\n9. **Testing strategy** \u2014 Vitest + jsdom. State, storage, integrity check, and DOM rendering are testable; DnD is excluded.\n10. **Build commands** \u2014 npm run dev, npm run build, npm test.\n\nProduce decisions/architecture.md covering the above. Also list every source file you expect the dev team to create, with a one-line purpose for each. Be concrete enough that the dev_manager can split work cleanly across workers."
         },
-        "model": "claude-haiku-4-5"
+        "model": "claude-sonnet-4-5"
+      },
+      {
+        "action": "checkpoint",
+        "name": "architecture_approval",
+        "depends_on": [
+          "architect_1"
+        ],
+        "summary": "The architect has produced the technical architecture for the Kanban board: module structure, state management approach, storage layer, rendering strategy, drag-and-drop isolation, and the full file list the dev team will build. The brief and spec are already approved; this is the last design gate before budget planning and dev work.",
+        "key_decisions": [
+          "Module organisation and file boundaries (state, storage, UI, DnD)",
+          "State management approach \u2014 full re-render vs targeted DOM updates",
+          "DOM rendering approach without a framework or virtual DOM",
+          "Drag-and-drop isolation strategy (untested, native HTML5 DnD)",
+          "Test strategy split: what is unit-tested, what is jsdom-tested, what is excluded"
+        ],
+        "options": [
+          "[A] Approve architecture and proceed to budget planning",
+          "[B] Request changes to the architecture",
+          "[C] Stop here"
+        ]
       }
     ]
   },
-  "pass_num": 8
+  "pass_num": 9
 }
