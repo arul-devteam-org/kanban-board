@@ -1,65 +1,53 @@
 # Budget Proposal
 
 ## Pre-flight Check
-**Status:** Architecture document not found. Proceeding with estimates based on spec complexity and typical module breakdown for a project of this scope.
 
-**Assumptions:**
-- Architecture will likely define 6–8 modules: state management core, localStorage persistence layer, board/column/card domain logic, UI rendering layer, drag-and-drop handlers, modal system, and main app coordinator.
-- Drag-and-drop is excluded from automated tests (per spec), reducing QA scope by ~20%.
-- Clean separation of concerns should allow parallel development of most modules.
-- With 5 parallel workers max, 6–8 modules = 2 dev batches, adding ~30% to baseline dev estimates due to batch overhead and integration complexity.
+⚠️ **Architecture file missing**: `decisions/architecture.md` was not found. This proposal is based on the brief and spec alone. The module count, parallelism strategy, and worker call estimates are inferred from the spec's scope rather than a confirmed architecture decomposition. If the architecture adds significant complexity (e.g., 8+ modules, a complex DnD abstraction layer, or a multi-file CSS architecture), revise the dev_worker estimates upward by ~30%.
 
-**No blocking concerns.** Estimated cost is well within reasonable bounds for a greenfield TypeScript SPA of this complexity.
+**Inferred module structure from spec** (for estimation purposes):
+1. `storage.ts` — localStorage read/write, integrity check, schema keys
+2. `state.ts` — in-memory state manager, mutation functions
+3. `board-sidebar.ts` — sidebar rendering + board CRUD interactions
+4. `board-view.ts` — main area rendering, column row, empty state
+5. `column.ts` — column rendering, rename/delete, add-card button
+6. `card.ts` — card rendering, edit/delete icons, color border
+7. `modal.ts` — create/edit card modal, color picker
+8. `drag-drop.ts` — DnD wiring for columns and cards (manual-test only)
+9. `main.ts` — app entry point, startup orchestration
+10. `utils.ts` — UUID generation, shared helpers
+
+That's **10 modules**. At a recommended parallelism of 5 workers, this requires **2 dev batches**, adding roughly 25–35% to dev cost vs. a single-pass scenario. No budget concern — this is comfortably within a reasonable ceiling.
+
+**Planning tier note**: Architecture was not run (file missing), so no planning underspend to report. The PM spec is thorough and detailed, which should reduce dev worker ambiguity and iteration counts.
 
 ---
 
 ## Token Estimates by Tier
 
+> Pricing basis: claude-sonnet-4-5 @ $3/$15 per M tokens (input/output); claude-haiku-4-5 @ $0.80/$4 per M tokens (input/output). All estimates in USD.
+
 | Role | Calls (est.) | Input per call | Output per call | Subtotal |
-|---|---|---|---|
-| top_level_agent | ~8 | 10k–25k | 2k–5k | $0.15–0.60 |
-| pm | 1 | 12k–18k | 4k–9k | $0.06–0.20 |
-| architect | 1 | 18k–28k | 6k–14k | $0.12–0.30 |
-| budget_manager | 1 | 18k–22k | 2k–4k | $0.06–0.12 |
-| dev_manager | 2 | 25k–45k | 4k–10k | $0.20–0.60 |
-| dev_worker × 8 | 16 (8×2 batches) | 18k–35k | 6k–18k | $1.20–3.80 |
-| integrator | 1 | 35k–65k | 6k–12k | $0.18–0.45 |
-| qa_manager | 2 | 22k–38k | 3k–7k | $0.15–0.40 |
-| reviewer × 8 | 8 | 25k–45k | 3k–7k | $0.80–2.00 |
-| test_worker × 6 | 6 | 18k–28k | 6k–14k | $0.60–1.50 |
-| debug_manager | 1–2 | 20k–35k | 3k–6k | $0.08–0.30 |
-| debug_worker × 4 | 0–8 | 25k–45k | 6k–18k | $0.00–2.40 |
-| **Total estimate** | | | | **$3.60–12.67** |
+|---|---|---|---|---|
+| top_level_agent | ~8 | 10k–25k | 1k–4k | $0.12–0.65 |
+| pm | — | *(done)* | *(done)* | — |
+| architect | — | *(done/skipped)* | *(done/skipped)* | — |
+| budget_manager | 1 | 15k–20k | 2k–4k | $0.01–0.02 |
+| dev_manager | 1–2 | 25k–45k | 4k–10k | $0.13–0.45 |
+| dev_worker × 10 | 10–15 calls total | 20k–35k | 8k–18k | $0.32–1.58 |
+| integrator | 1 | 40k–70k | 5k–12k | $0.19–0.39 |
+| qa_manager | 1 | 25k–40k | 4k–8k | $0.13–0.24 |
+| test_worker × 6 | 6–10 calls total | 15k–30k | 6k–14k | $0.07–0.72 |
+| reviewer × 2 | 2–4 calls total | 25k–45k | 3k–6k | $0.22–0.54 |
+| debug_manager | 0–2 | 20k–35k | 3k–6k | $0.00–0.27 |
+| debug_worker × 3 | 0–6 calls total | 25k–45k | 6k–15k | $0.00–0.72 |
+| **Total estimate** | | | | **$1.19–5.58** |
 
-### Notes on Estimates
-
-**Dev Worker Count (8):**
-- Assumed 6–8 modules based on typical architecture for this spec.
-- With 5 parallel workers max, this requires 2 batches minimum.
-- First batch: 5 workers on core modules (state, storage, domain models).
-- Second batch: 3 workers on UI and integration modules after core is stable.
-- 16 total calls = 8 modules × average 2 calls per module (initial implementation + 1 review fix round).
-
-**Reviewer Count (8):**
-- One reviewer call per module for code review before integration.
-- Input context: module code + spec + architecture + related modules.
-- Output: review feedback, requested changes, approval decision.
-
-**QA Worker Count (6):**
-- Drag-and-drop excluded from automated tests reduces test surface by ~20%.
-- Remaining scope: 14 user stories (US-001 through US-011, excluding US-012, US-013, US-014).
-- Estimated 6 test suites: state management unit tests, storage layer unit tests, domain logic (Board/Column/Card CRUD), UI rendering integration tests, modal flows, startup integrity checks.
-- Each QA worker writes one test suite.
-
-**Debug Worker Estimate (0–8 calls, 4 workers):**
-- Optimistic case (0 calls): clean first pass, no test failures requiring fixes.
-- Realistic case (4–8 calls): 2–4 failure groups across 2 debug iterations.
-- Each debug worker handles one failure group; some workers may be called twice if issues recur.
-- Reserve budget assumes up to 2 full debug passes (iteration cap = 3, but budget covers 2).
-
-**Top-Level Agent (8 calls):**
-- Intake, PM, Architect, Budget Manager, Dev Manager (×2 for batching), Integrator, QA Manager orchestration.
-- Does not include debug or review loops; those are conditional.
+### Cost Notes
+- **dev_worker** is on Haiku, which dominates the call count. Even at 15 total calls the cost stays low.
+- **test_worker** scope is limited: DnD is excluded from tests, so coverage is bounded to state, storage, rendering, and modal logic — roughly 6 test modules.
+- **reviewer** calls are 2 minimum (one code review pass, one QA output review); 4 if either round requires a re-review.
+- **debug** tier is the highest variance item. Zero debug iterations = $1.19 total. Three full debug loops across multiple failure groups = $5.58 total.
+- The integrator call is priced on Sonnet because cross-module conflict detection on 10 files with TypeScript interfaces is non-trivial.
 
 ---
 
@@ -67,123 +55,48 @@
 
 | Role | Recommended model | Justification |
 |---|---|---|
-| top_level_agent | claude-sonnet-4-6 | Full project coordination; must synthesize context across all phases and make judgment calls on blockers and iteration triggers. |
-| pm | claude-sonnet-4-6 | Spec quality is force-multiplied across all downstream work. A weak spec here creates compounding rework cost. Sonnet's reasoning depth is worth the premium. |
-| architect | claude-sonnet-4-6 | Module boundary decisions and interface contracts require careful judgment. Errors here propagate to every dev worker and integrator. |
-| budget_manager | claude-haiku-4-5 | Estimation task is structured calculation over a known schema. No open-ended design judgment required. Haiku is sufficient and 4× cheaper. |
-| dev_manager | claude-sonnet-4-6 | Work decomposition and context assembly for parallel workers require judgment about dependency ordering and batch composition. Critical orchestration role. |
-| dev_worker | claude-haiku-4-5 | Mechanical execution within clear module boundaries defined by architecture. Each worker receives a spec fragment, interface contracts, and writes code to satisfy them. Haiku handles this reliably at 1/4 the cost. |
-| integrator | claude-sonnet-4-6 | Cross-module conflict detection and resolution require judgment. Must reconcile inconsistencies in how different workers interpreted shared interfaces. |
-| qa_manager | claude-sonnet-4-6 | Test coverage planning requires deep spec comprehension and judgment about edge case prioritization. Worth the premium to avoid coverage gaps. |
-| reviewer | claude-sonnet-4-6 | Code review requires judgment about adherence to architecture, code quality, and spec alignment. Haiku often misses subtle spec violations or architecture drift. |
-| test_worker | claude-haiku-4-5 | Writing tests for a defined module spec is mechanical. Each worker receives a module + spec and generates test cases. Haiku is adequate here. |
-| debug_manager | claude-sonnet-4-6 | Failure triage and grouping require judgment about root cause overlap. Must decide which failures share a cause and can be fixed together. |
-| debug_worker | claude-sonnet-4-6 | Debugging requires reasoning about failure modes and root causes. Haiku frequently misses non-obvious bugs or proposes surface-level fixes that don't address the real issue. Sonnet's judgment is essential here. |
+| top_level_agent | claude-sonnet-4-5 | Full project coordination, file routing, checkpoint decisions |
+| pm | claude-sonnet-4-5 | *(already completed)* |
+| architect | claude-sonnet-4-5 | *(already completed / skipped)* |
+| budget_manager | claude-haiku-4-5 | Structured estimation task; this document |
+| dev_manager | claude-sonnet-4-5 | Work decomposition across 10 modules, context assembly, batch planning — requires judgment |
+| dev_worker | claude-haiku-4-5 | Each worker has a bounded module spec and clear interface contract; mechanical TypeScript authoring |
+| integrator | claude-sonnet-4-5 | Must detect import cycles, interface mismatches, and CSS conflicts across 10 files; judgment-heavy |
+| qa_manager | claude-sonnet-4-5 | Coverage planning requires reading the full spec (14 user stories) and deciding what is testable via jsdom |
+| test_worker | claude-haiku-4-5 | Writing Vitest tests against a defined module interface is bounded and mechanical |
+| reviewer | claude-sonnet-4-5 | Code quality, spec compliance, edge-case coverage — not mechanical |
+| debug_manager | claude-sonnet-4-5 | Failure triage, grouping related test failures, identifying root cause vs. symptom |
+| debug_worker | claude-sonnet-4-5 | Debugging TypeScript/jsdom issues often requires reasoning about DOM state, async timing, or storage mock behaviour; Haiku misses root causes here |
 
-### Rationale for Haiku on Dev Workers
-
-This architecture will likely have clean module boundaries with explicit interface contracts. Each dev worker receives:
-- A single module spec (focused fragment of the full spec)
-- Interface contracts for dependencies
-- Clear input/output expectations
-- Architecture constraints
-
-This is a **bounded execution task** — not open-ended design. Haiku excels at this. The 4× cost savings (8 workers × 2 calls = 16 Haiku calls vs. 16 Sonnet calls) is material: **~$2.60 saved in the optimistic case, ~$9.60 saved in the realistic case.**
-
-The integrator (Sonnet) will catch any interface mismatches or misinterpretations. Reviewers (Sonnet) will catch spec drift. This is defense in depth: Haiku generates, Sonnet validates.
+**Override suggestion**: If the human wishes to reduce cost, `reviewer` could be downgraded to Haiku for the first pass on pure style/lint issues, with Sonnet reserved for spec-compliance review. Estimated saving: ~$0.10–0.25.
 
 ---
 
 ## Iteration Caps Recommendation
 
-**Debug loop:** 3 iterations per failure group  
-**Review loop:** 3 iterations  
+- **Debug loop**: **3 iterations** per failure group
+- **Review loop**: **2 iterations** (tighter than default; the spec is unusually complete and unambiguous, so a third review cycle likely signals a systematic issue requiring human input rather than another worker pass)
+- **Dev worker retry** (if a worker produces clearly broken output): 1 retry per module; escalate to dev_manager on second failure
 
-**Rationale:**  
-Beyond 3 iterations without convergence, the problem is typically:
-- An architecture ambiguity (requires architect clarification, not more worker attempts)
-- A spec gap (requires PM to refine requirements)
-- A fundamental model capability limit (requires human escalation)
-
-The config defaults match this recommendation. The human may tighten caps to 2 iterations to reduce cost if the project is well-specified and low-risk.
+**Reasoning**: The spec leaves very little room for interpretation — data models are fully defined, localStorage keys are explicit, UI layout is prescriptive, and edge cases are enumerated per user story. This reduces the expected debug surface significantly. 3 debug iterations is a safe ceiling; 1–2 is the realistic expectation for a project of this clarity.
 
 ---
 
 ## Budget Recommendation
 
-### Estimated Range
-**Optimistic (clean first pass, minimal debug):** $3.60  
-**Realistic (1–2 review iterations, 2 debug passes):** $8.10  
-**Pessimistic (full iteration caps hit):** $12.67  
+- **Estimated range**: $1.19 – $5.58
+- **Recommended ceiling (range top + 20% buffer)**: **$6.70**
+- **Conservative ceiling (optimistic scenario + 20%)**: **$1.45**
+- **Suggested approval target**: **$4.00–6.00** — covers 2 full debug loop iterations across most modules without hitting the ceiling
 
-### Recommended Ceiling
-**$15.20** (pessimistic + 20% buffer)
+This ceiling supports approximately:
+- 2 full development batches (10 modules across 2 parallel passes)
+- 1 full integration pass
+- 1 QA pass with 6 test workers
+- 2 review iterations
+- Up to 2 debug loop iterations across 3 failure groups
 
-This ceiling supports:
-- Full architecture and specification phases (already complete per the brief)
-- 2 full dev batches with 8 workers
-- Complete integration pass
-- Full QA planning, review, and test execution (6 test suites)
-- Up to 2 complete debug cycles with 4 workers per cycle
-- 3 review iteration rounds
-
-### Cost Breakdown by Phase
-
-| Phase | Roles | Model | Estimated Cost |
-|---|---|---|---|
-| **Planning (Complete)** | PM, Architect, Budget | Sonnet, Sonnet, Haiku | $0.24–0.62 |
-| **Development** | Dev Manager (×2), Dev Workers (×8) | Sonnet, Haiku | $1.40–4.40 |
-| **Integration** | Integrator | Sonnet | $0.18–0.45 |
-| **QA Planning & Review** | QA Manager (×2), Reviewers (×8) | Sonnet, Sonnet | $0.95–2.40 |
-| **QA Execution** | Test Workers (×6) | Haiku | $0.60–1.50 |
-| **Debug Reserve** | Debug Manager, Debug Workers (×4) | Sonnet, Sonnet | $0.08–2.70 |
-| **Orchestration** | Top-Level Agent (×8) | Sonnet | $0.15–0.60 |
-| **Total** | | | **$3.60–12.67** |
-
-### Budget Efficiency Notes
-
-1. **Haiku on dev workers saves ~$7.00** compared to all-Sonnet approach while maintaining quality through Sonnet-based review and integration.
-
-2. **Drag-and-drop exclusion saves ~$1.50** in QA costs (1–2 fewer test workers, less reviewer time on untestable manual flows).
-
-3. **Two-batch dev strategy adds ~30% overhead** compared to hypothetical single-batch parallel execution, but is unavoidable given 5-worker concurrency limit and 6–8 module architecture.
-
-4. **Debug reserve is the primary variance driver:** the difference between optimistic ($3.60) and pessimistic ($12.67) is almost entirely debug costs. If the architecture is clean and specs are tight, debug may cost near $0. If there are interface mismatches or spec ambiguities, it may require the full reserve.
-
-5. **Recommended ceiling includes 20% buffer** beyond the pessimistic case to handle:
-   - An extra review iteration if the first 3 don't converge
-   - An extra debug pass if a late-stage integration issue surfaces
-   - Orchestration overhead if the top-level agent needs extra coordination calls
-
----
-
-## Risk Factors
-
-**Low Risk:**
-- Spec is detailed and unambiguous; 14 user stories with explicit acceptance criteria.
-- Tech stack is standard (TypeScript + Vite + Vitest); no exotic dependencies.
-- Drag-and-drop is explicitly out of scope for automated tests, reducing QA complexity.
-
-**Medium Risk:**
-- Architecture document is missing; estimates assume typical module breakdown but actual count could vary ±2 modules.
-- localStorage persistence with integrity checks on startup adds cross-cutting complexity; if the storage layer has subtle bugs they may surface late in integration.
-- Two-batch development increases integration surface area; batch 2 workers may misinterpret contracts from batch 1.
-
-**Mitigation:**
-- Integrator (Sonnet) will reconcile cross-module inconsistencies.
-- Reviewers (Sonnet) will catch spec drift before code reaches QA.
-- QA Manager (Sonnet) will plan tests to cover integrity check edge cases and localStorage failure modes explicitly called out in the spec.
-
----
-
-## Approval Checklist
-
-Before approving this budget, confirm:
-
-- [ ] The $15.20 ceiling is acceptable for a greenfield TypeScript SPA with 14 user stories and localStorage persistence.
-- [ ] Haiku assignment for dev workers is acceptable (with Sonnet integration and review as safeguards).
-- [ ] The 3-iteration caps for debug and review loops are acceptable (human escalation beyond that point).
-- [ ] The estimate assumes architecture will define 6–8 modules; if the actual architecture is significantly larger (10+ modules), budget may need revision.
-- [ ] You are comfortable with a $3.60–12.67 range depending on how many debug and review iterations are required.
-
-**If all checks pass, approve the budget and proceed to development kickoff.**
+**Risk flags**:
+1. **Architecture gap**: If the missing architecture introduces a complex abstraction (e.g., an event bus, a virtual DOM diffing layer, or a CSS Modules build pipeline), dev_worker output count and integrator complexity could increase by ~20–40%. Consider running the architect before approving a tight ceiling.
+2. **DnD implementation complexity**: `drag-drop.ts` is excluded from automated tests but must still be authored. If the DnD implementation bleeds complexity into `card.ts` and `column.ts` (e.g., requiring significant refactors), this could trigger 1–2 extra debug iterations on those modules.
+3. **jsdom DnD limitations**: Test workers will encounter jsdom's lack of DnD support. QA manager must be clearly instructed to skip DnD test coverage to avoid wasted debug cycles on untestable interactions.

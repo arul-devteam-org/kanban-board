@@ -18,7 +18,7 @@
     "integration_branch": "integration",
     "main_branch": "main",
     "protect_main": true,
-    "current_pr_number": 52
+    "current_pr_number": 53
   },
   "stack": {
     "language": "typescript",
