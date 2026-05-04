@@ -3,7 +3,7 @@
     "max_parallel_workers": 5,
     "max_debug_iterations": 3,
     "max_review_iterations": 3,
-    "max_total_passes": 10,
+    "max_total_passes": 15,
     "github_poll_interval_seconds": 15,
     "max_github_calls_per_run": 500
   },
@@ -18,7 +18,7 @@
     "integration_branch": "integration",
     "main_branch": "main",
     "protect_main": true,
-    "current_pr_number": 53
+    "current_pr_number": 54
   },
   "stack": {
     "language": "typescript",

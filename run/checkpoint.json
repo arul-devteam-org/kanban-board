@@ -5,39 +5,21 @@
     "actions": [
       {
         "action": "spawn",
-        "role": "budget_manager",
-        "instance_id": "budget_manager_1",
+        "role": "dev_manager",
+        "instance_id": "dev_manager_1",
         "depends_on": [],
         "context": {
           "documents": [
             "decisions/brief.md",
             "decisions/spec.md",
-            "decisions/architecture.md"
+            "decisions/architecture.md",
+            "decisions/budget.md"
           ],
-          "inline": "Produce a budget plan for implementing the Kanban board MVP per the approved spec and architecture. Break down expected costs by tier (architect work is done; remaining is dev_manager + workers, qa_manager + reviewers, possible debug iterations, and docs). Recommend per-role models (Haiku vs Sonnet) where quality permits. Surface any risks of exceeding the configured project budget and suggest scope/parallelism adjustments if needed."
+          "inline": "Implement the Kanban board application per the spec and architecture. Plan and assign worker tasks for: (1) project scaffolding (Vite + TypeScript + Vitest config, package.json, tsconfig, index.html, entry point), (2) domain types and ID/UUID utilities, (3) storage layer (localStorage read/write for the four kanban_v1_* keys, with corrupt-JSON handling and QuotaExceededError handling), (4) state store (in-memory state, integrity check on load, mutation functions for boards/columns/cards including create/rename/delete and reorder helpers), (5) rendering layer (sidebar, board view, column rendering, card rendering, empty states), (6) inline rename flow (shared component/utility for boards and columns), (7) card create/edit modal with validation and color picker, (8) confirmation prompts for delete actions, (9) drag-and-drop wiring for columns within board, cards within column, and cards across columns (manual-verification only \u2014 no automated tests for D&D), (10) CSS styling for the two-region shell and components.\n\nFollow the architecture's module boundaries strictly. Every mutation must persist all four localStorage keys synchronously before returning. Workers writing tests should cover storage layer, state mutations, integrity check, and DOM rendering/event handlers via jsdom \u2014 explicitly skip drag-and-drop in automated tests. Assign work in parallel where modules are independent; sequence dependent modules (e.g., rendering depends on state store and types). Aggregate results and report blockers, completed modules, and any deviations from the spec."
         },
         "model": "claude-sonnet-4-6"
-      },
-      {
-        "action": "checkpoint",
-        "name": "budget_approval",
-        "depends_on": [
-          "budget_manager_1"
-        ],
-        "summary": "The budget manager has produced a cost plan for the remaining build work (dev, QA, possible debug, docs). Architecture is locked; this is the last gate before implementation begins.",
-        "key_decisions": [
-          "Estimated total cost to complete the MVP and the breakdown across dev/QA/debug/docs tiers",
-          "Recommended model assignments per role (Haiku vs Sonnet) to balance cost and quality",
-          "Whether the remaining project budget is sufficient or whether scope/parallelism should be trimmed"
-        ],
-        "options": [
-          "[A] Approve the budget plan and proceed to implementation",
-          "[B] Request revisions to the budget plan (different model mix, reduced parallelism, or scope trim)",
-          "[C] Increase the project budget before proceeding",
-          "[D] Stop here"
-        ]
       }
     ]
   },
-  "pass_num": 10
+  "pass_num": 11
 }

@@ -1,6 +1,6 @@
 {
   "total": 8.0,
-  "spent": 4.788927,
+  "spent": 5.040568,
   "status": "ok",
   "calls": [
     {
@@ -702,6 +702,48 @@
       "cache_read_tokens": 22264,
       "cost": 0.019588,
       "timestamp": "2026-05-04T00:01:00.819659+00:00"
+    },
+    {
+      "id": "call_f60693f6",
+      "agent_role": "top_level_agent",
+      "agent_instance": "top_level_agent_11",
+      "spawned_by": "orchestrator",
+      "tier": 1,
+      "model": "claude-opus-4-7",
+      "input_tokens": 50,
+      "output_tokens": 704,
+      "cache_creation_tokens": 0,
+      "cache_read_tokens": 12284,
+      "cost": 0.071976,
+      "timestamp": "2026-05-04T00:01:21.505289+00:00"
+    },
+    {
+      "id": "call_b375a828",
+      "agent_role": "dev_manager",
+      "agent_instance": "dev_manager_1",
+      "spawned_by": "orchestrator",
+      "tier": 3,
+      "model": "claude-sonnet-4-6",
+      "input_tokens": 355,
+      "output_tokens": 8096,
+      "cache_creation_tokens": 8536,
+      "cache_read_tokens": 0,
+      "cost": 0.154515,
+      "timestamp": "2026-05-04T00:11:44.592757+00:00"
+    },
+    {
+      "id": "call_af609020",
+      "agent_role": "docs_writer",
+      "agent_instance": "docs_writer_0",
+      "spawned_by": "orchestrator",
+      "tier": 5,
+      "model": "claude-haiku-4-5-20251001",
+      "input_tokens": 12932,
+      "output_tokens": 1545,
+      "cache_creation_tokens": 7438,
+      "cache_read_tokens": 14826,
+      "cost": 0.02515,
+      "timestamp": "2026-05-04T00:11:59.888398+00:00"
     }
   ]
 }
