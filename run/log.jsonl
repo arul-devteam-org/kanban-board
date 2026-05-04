@@ -369,3 +369,11 @@
 {"timestamp": "2026-05-04T00:00:43.773985+00:00", "type": "agent_call", "instance_id": "budget_manager_1", "role": "budget_manager", "model": "claude-sonnet-4-6", "input_tokens": 98, "output_tokens": 2312, "cost": 0.06426525, "budget_status": "ok"}
 {"timestamp": "2026-05-04T00:00:43.774852+00:00", "type": "file_written", "aid": "budget_manager_1", "path": "run/budget_proposal.md"}
 {"timestamp": "2026-05-04T00:00:43.775413+00:00", "type": "checkpoint_start", "name": "budget_approval"}
+{"timestamp": "2026-05-04T00:00:45.232848+00:00", "type": "checkpoint_response", "name": "budget_approval", "response": "A"}
+{"timestamp": "2026-05-04T00:00:45.233126+00:00", "type": "pass_complete", "pass": 10, "completed": 2}
+{"timestamp": "2026-05-04T00:00:46.989697+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/brief.md"}
+{"timestamp": "2026-05-04T00:00:46.990221+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/spec.md"}
+{"timestamp": "2026-05-04T00:00:46.990530+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "read_file", "path": "decisions/architecture.md"}
+{"timestamp": "2026-05-04T00:00:58.106138+00:00", "type": "tool_call", "instance_id": "docs_writer_0", "tool": "write_file", "path": "README.md"}
+{"timestamp": "2026-05-04T00:01:00.820432+00:00", "type": "agent_call", "instance_id": "docs_writer_0", "role": "docs_writer", "model": "claude-haiku-4-5-20251001", "input_tokens": 14326, "output_tokens": 1574, "cost": 0.01958792, "budget_status": "ok"}
+{"timestamp": "2026-05-04T00:01:00.820754+00:00", "type": "docs_written", "files": ["README.md"]}
